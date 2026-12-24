@@ -17,11 +17,13 @@
 
 ```text
 ├── index.html                    # Главная страница
+├── 404.html                      # Страница 404 (Material 3 Expressive)
 ├── members.json                  # Запасной список участников
 ├── .nojekyll                     # Отключение Jekyll для GitHub Pages
 └── assets/
     ├── shizu.css                 # Стили
     ├── shizu.js                  # Логика страницы и конфигурация ссылок
+    ├── 404.js                    # Скрипт страницы 404
     ├── winter-background.js      # Интерактивный фон
     ├── background-LICENSE.txt    # Лицензия фона (GPL-3.0)
     ├── sakura.json               # Анимация сакуры (Lottie)

@@ -7,8 +7,8 @@
     download: {
       url: 'https://github.com/Soldaze/shizu/releases/download/game/shizu.zip',
       version: '',
-      platform: 'Windows',
-      size: '140 МБ'
+      platform: '',
+      size: ''
     },
     repo:     { url: 'https://github.com/Soldaze/Shizu' }
   };
@@ -74,9 +74,10 @@
   }
 
   function renderDownloadMeta(){
+    const dl = $('#download-meta');
+    if (!dl) return;
     const d = CONFIG.download;
     const rows = [['Версия', d.version], ['Платформа', d.platform], ['Размер', d.size]].filter(r => r[1]);
-    const dl = $('#download-meta');
     if (rows.length){
       rows.forEach(([k, v]) => {
         const g = el('div');
@@ -125,7 +126,7 @@
         nyLabel.textContent = 'До Нового года';
         nyValue.textContent = `${n} ${DAYS[plural.select(n)]}`;
       }
-      yearEl.textContent = y;
+      if (yearEl) yearEl.textContent = y;
     }
 
     function schedule(){
@@ -229,7 +230,7 @@
     element.addEventListener('stop-glitch', stop);
     timer = setTimeout(tick, 0);
   }
-  
+
   let blindTimer;
   function triggerDbdBlindEffect(){
     const overlay = $('#dbd-blind-overlay');
