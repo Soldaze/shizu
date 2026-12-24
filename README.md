@@ -4,9 +4,6 @@
 
 Официальный сайт визуальной новеллы **Shizu** — истории о друзьях из **MavAlliance** и **Движников DBD**, чья обычная встреча в общем чате оборачивается загадкой.
 
-- **Сайт:** https://soldaze.github.io/shizu/
-- **Скачать игру:** [GitHub Releases](https://github.com/Soldaze/shizu/releases/latest)
-
 ## О сайте
 
 Статический сайт для GitHub Pages, оформленный в стиле **Material 3 Expressive**:
