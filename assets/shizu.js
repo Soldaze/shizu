@@ -5,8 +5,8 @@
     locale: 'ru-RU',
     membersApi: 'https://shizu.reineemedia.workers.dev/',
     download: {
-      url: 'https://github.com/Soldaze/Shizu/releases/latest/download/shizu-1.0-win.zip',
-      version: '1.0',
+      url: 'https://github.com/Soldaze/Shizu/releases/latest/download/shizu.zip',
+      version: '',
       platform: 'Windows',
       size: '140 МБ'
     },
