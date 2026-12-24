@@ -5,7 +5,7 @@
     locale: 'ru-RU',
     membersApi: 'https://shizu.reineemedia.workers.dev/',
     download: {
-      url: 'https://github.com/Soldaze/Shizu/releases/latest/download/shizu.zip',
+      url: 'https://github.com/Soldaze/shizu/releases/download/game/shizu.zip',
       version: '',
       platform: 'Windows',
       size: '140 МБ'
