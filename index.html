@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#17131F">
+<meta name="description" content="Shizu — визуальная новелла о людях из MavAlliance и Движников DBD, чья обычная встреча в общем чате оборачивается загадкой.">
+<title>Shizu — с наступающим</title>
+<link rel="icon" href="assets/brand/shizu-icon.ico" sizes="16x16 32x32 48x48 64x64 128x128 256x256">
+<link rel="icon" href="assets/brand/shizu-icon.svg" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" href="assets/brand/shizu-icon-512.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Unbounded:wght@500;700;800&display=swap" rel="stylesheet">
+
+<script src="assets/vendor/lottie.min.js"></script>
+<script src="assets/sakura-theme.js"></script>
+<script src="assets/winter-background.js" defer></script>
+<link rel="stylesheet" href="assets/shizu.css">
+</head>
+<body>
+
+<svg width="0" height="0" class="svg-sprite" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-download" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></symbol>
+    <symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.38 7.86 10.9.57.1.79-.25.79-.55v-2.15c-3.2.7-3.87-1.35-3.87-1.35-.52-1.34-1.28-1.7-1.28-1.7-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.2 1.77 1.2 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.64 1.59.24 2.76.12 3.05.74.81 1.18 1.84 1.18 3.1 0 4.43-2.7 5.4-5.27 5.69.42.36.78 1.08.78 2.18v3.23c0 .3.21.66.8.55A10.53 10.53 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M18 6L6 18M6 6l12 12"/></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M12 5l7 7-7 7"/></symbol>
+    <symbol id="i-hash" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 9h16M4 15h16M10 3L8 21M16 3l-2 18"/></symbol>
+    <symbol id="i-flashlight" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M18 6l-4-4H6l4 4v12a2 2 0 0 0 2 2h0a2 2 0 0 0 2-2V6zM9 10h6"/></symbol>
+    <symbol id="i-snowflake" viewBox="0 0 24 24"><path fill="currentColor" d="M11 2v3.17L9.41 3.59 8 5l3 3V11H8L5 8 3.59 9.41 5.17 11H2v2h3.17l-1.58 1.59L5 16l3-3h3v3l-3 3 1.41 1.41L11 18.83V22h2v-3.17l1.59 1.58L16 19l-3-3v-3h3l3 3 1.41-1.41L18.83 13H22v-2h-3.17l1.58-1.59L19 8l-3 3h-3V8l3-3-1.41-1.41L13 5.17V2h-2z"/></symbol>
+    <symbol id="i-discord" viewBox="0 0 24 24"><path fill="currentColor" d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.929 1.793 8.18 1.793 12.061 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.894.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></symbol>
+    <symbol id="sakura-mini" viewBox="0 0 100 100">
+      <g transform="translate(50,50)">
+        <circle r="40" fill="#CDBBFF" opacity="0.3"/>
+        <circle r="20" fill="#F3C98A"/>
+      </g>
+    </symbol>
+  </defs>
+</svg>
+
+<canvas id="ascii-background" aria-hidden="true"></canvas>
+<canvas id="snow-background" aria-hidden="true"></canvas>
+
+<div class="dbd-blind-overlay" id="dbd-blind-overlay" aria-hidden="true">
+  <div class="dbd-blind-overlay__wash"></div>
+  <div class="dbd-blind-overlay__flare"></div>
+  <div class="dbd-blind-overlay__streak"></div>
+  <div class="dbd-blind-overlay__burn"></div>
+</div>
+
+<div class="page">
+
+  <header class="appbar">
+    <div class="container appbar__row">
+      <a class="brand" href="#top" aria-label="Shizu — в начало страницы">
+        <img class="brand__icon" src="assets/brand/shizu-icon.svg" width="36" height="36" alt="" aria-hidden="true">
+        Shizu
+      </a>
+      <nav class="nav" aria-label="Разделы страницы">
+        <a class="btn btn--text" href="#download">Скачать</a>
+        <a class="btn btn--text" href="#developer">Разработчик</a>
+        <a class="btn btn--text" href="#participants">Участники</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <div class="container">
+
+      <div class="hero">
+        
+        <div class="hero__mark" id="hero-flower-btn" role="button" tabindex="0" aria-label="Telegram Sakura Flower NFT — оригинальная векторная анимация">
+          <div class="hero__mark-lottie" id="hero-sakura-lottie"></div>
+        </div>
+
+        <div class="hero__text">
+          <h1 class="display animate-cascade" data-delay="2">Shizu</h1>
+          <p class="hero__quote">С наступающим, странник.</p>
+          <p class="lead animate-cascade" data-delay="3">
+            Визуальная новелла про друзей. MavAlliance, Движники DBD и один странный вечер.
+          </p>
+        </div>
+      </div>
+
+      <dl class="status animate-cascade" data-delay="5" aria-label="Текущая дата и время">
+        <div class="status__item status__item--wide"><dt>Сегодня</dt><dd><time id="today-date">—</time></dd></div>
+        <div class="status__item"><dt>Местное время</dt><dd><time id="today-time">—</time></dd></div>
+        <div class="status__item"><dt id="ny-label">До Нового года</dt><dd id="ny-value">—</dd></div>
+      </dl>
+
+      <section id="developer" class="m3-reveal" aria-labelledby="dev-title">
+        <header class="section-head">
+          <h2 class="headline" id="dev-title">Разработчик проекта</h2>
+        </header>
+
+        <div class="developer-card">
+          <div class="dev-header">
+            <div class="dev-avatar-wrapper">
+              <a class="avatar dev-avatar" id="dev-avatar" href="https://github.com/Soldaze" target="_blank" rel="noopener noreferrer" aria-label="Soldaze на GitHub"><img src="assets/soldaze-github.jpg" alt="Аватар Soldaze с GitHub" width="84" height="84" loading="lazy" decoding="async"></a>
+              <div class="dev-badge-ring">
+                <span>Dev</span>
+              </div>
+            </div>
+            <div class="dev-meta">
+              <h3 class="dev-name">
+                Sol daze`
+              </h3>
+              <p class="dev-role">Разработчик и автор проекта</p>
+            </div>
+          </div>
+
+          <p class="dev-description">
+            В прошлый Новый год я решил заняться проектом <strong>Shizu</strong>. Название менялось не раз, и в итоге проект получил название <strong>Shizu</strong>. Для меня это был огромный труд: от одной задумки до реализации. Ближе к Новому году внутри многое поменялось. Было очень трудно самому писать сценарий и не терять идею. Не уверен, что у меня всё получилось, но надеюсь, вам понравится. Я правда очень старался. Всех с наступающим или уже наступившим Новым годом.
+          </p>
+
+          <blockquote class="dev-quote">
+            <em>Сегодня ночью я курю, похуй, что будет завтра<br>
+            Сегодня ночью я курю, мне жаль, что ты узнаешь</em>
+          </blockquote>
+        </div>
+      </section>
+
+      <section id="participants" class="m3-reveal" aria-labelledby="participants-title">
+        <header class="section-head">
+          <p class="eyebrow">Сообщество</p>
+          <h2 class="headline" id="participants-title">Участники игры</h2>
+        </header>
+
+        <div class="participants-grid m3-stagger-parent" id="participants-grid">
+          
+        </div>
+      </section>
+
+      <section id="download" class="download m3-reveal" aria-label="Загрузка игры">
+        <div class="download__panel">
+          <div class="download__actions">
+            <a class="btn btn--filled btn--lg btn--block" data-link="download"><svg aria-hidden="true"><use href="#i-download"/></svg>Скачать игру</a>
+            <a class="btn btn--outlined btn--block" data-link="repo"><svg aria-hidden="true"><use href="#i-github"/></svg>Репозиторий на GitHub</a>
+          </div>
+          <dl class="download__meta" id="download-meta" hidden></dl>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div>Shizu · Sol daze` · <span id="year"></span></div>
+      <div class="footer-sub">Анимация цветка: Telegram Sakura Flower · Аватары участников из Discord</div>
+    </div>
+  </footer>
+</div>
+
+<div class="m3-dialog-scrim" id="profile-dialog-scrim" aria-hidden="true"></div>
+<div class="m3-dialog-container" id="profile-dialog-container" role="dialog" aria-modal="true" aria-labelledby="dialog-user-name" aria-describedby="dialog-bio-text" hidden>
+  <div class="m3-dialog" id="profile-dialog">
+    <div class="m3-dialog__header">
+      <span class="m3-dialog__title-tag">Профиль участника</span>
+      <button class="btn-close-compact" id="dialog-close-btn" type="button" aria-label="Закрыть профиль">
+        <svg aria-hidden="true"><use href="#i-close"/></svg>
+      </button>
+    </div>
+
+    <div class="m3-dialog__content">
+      <div class="dialog-user-hero">
+        <div class="avatar avatar--dialog dialog-avatar" id="dialog-avatar">U</div>
+        <div class="dialog-user-meta">
+          <h3 class="dialog-user-name" id="dialog-user-name">—</h3>
+          <span class="dialog-user-username" id="dialog-user-username">@discord_user</span>
+          <p class="dialog-user-role" id="dialog-user-server">—</p>
+        </div>
+      </div>
+
+      <div class="dialog-bio-box">
+        <div class="dialog-bio-label">Об участнике</div>
+        <p class="dialog-bio-text" id="dialog-bio-text">—</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="snackbar" id="snackbar" role="status" aria-live="polite"></div>
+
+<script src="assets/shizu.js"></script>
+</body>
+</html>

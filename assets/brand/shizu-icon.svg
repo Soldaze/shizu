@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<title>Shizu — лавандовая сакура</title>
+<defs><linearGradient id="petal" x1="0" y1="0" x2="0.25" y2="1"><stop stop-color="#F1E8FF"/><stop offset=".43" stop-color="#CDBBFF"/><stop offset="1" stop-color="#8060B5"/></linearGradient><radialGradient id="heart"><stop stop-color="#FFDEAB"/><stop offset="1" stop-color="#D89950"/></radialGradient></defs>
+<g transform="rotate(0 256 256)"><path d="M256 270 C227 239 167 196 179 131 C184 98 211 65 240 57 C247 55 250 70 256 80 C262 70 265 55 272 57 C301 65 328 98 333 131 C345 196 285 239 256 270Z" fill="url(#petal)" stroke="#AE91DA" stroke-width="2"/>
+<path d="M256 239 C250 184 244 135 256 97" fill="none" stroke="#F1E8FF" stroke-opacity=".48" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M252 213 C225 185 206 163 204 134" fill="none" stroke="#F1E8FF" stroke-opacity=".48" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M261 204 C284 180 302 155 307 133" fill="none" stroke="#F1E8FF" stroke-opacity=".48" stroke-width="2.5" stroke-linecap="round"/>
+</g>
+<g transform="rotate(72 256 256)"><path d="M256 270 C227 239 167 196 179 131 C184 98 211 65 240 57 C247 55 250 70 256 80 C262 70 265 55 272 57 C301 65 328 98 333 131 C345 196 285 239 256 270Z" fill="url(#petal)" stroke="#AE91DA" stroke-width="2"/>
+<path d="M256 239 C250 184 244 135 256 97" fill="none" stroke="#F1E8FF" stroke-opacity=".48" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M252 213 C225 185 206 163 204 134" fill="none" stroke="#F1E8FF" stroke-opacity=".48" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M261 204 C284 180 302 155 307 133" fill="none" stroke="#F1E8FF" stroke-opacity=".48" stroke-width="2.5" stroke-linecap="round"/>
+</g>
+<g transform="rotate(144 256 256)"><path d="M256 270 C227 239 167 196 179 131 C184 98 211 65 240 57 C247 55 250 70 256 80 C262 70 265 55 272 57 C301 65 328 98 333 131 C345 196 285 239 256 270Z" fill="url(#petal)" stroke="#AE91DA" stroke-width="2"/>
+<path d="M256 239 C250 184 244 135 256 97" fill="none" stroke="#F1E8FF" stroke-opacity=".48" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M252 213 C225 185 206 163 204 134" fill="none" stroke="#F1E8FF" stroke-opacity=".48" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M261 204 C284 180 302 155 307 133" fill="none" stroke="#F1E8FF" stroke-opacity=".48" stroke-width="2.5" stroke-linecap="round"/>
+</g>
+<g transform="rotate(216 256 256)"><path d="M256 270 C227 239 167 196 179 131 C184 98 211 65 240 57 C247 55 250 70 256 80 C262 70 265 55 272 57 C301 65 328 98 333 131 C345 196 285 239 256 270Z" fill="url(#petal)" stroke="#AE91DA" stroke-width="2"/>
+<path d="M256 239 C250 184 244 135 256 97" fill="none" stroke="#F1E8FF" stroke-opacity=".48" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M252 213 C225 185 206 163 204 134" fill="none" stroke="#F1E8FF" stroke-opacity=".48" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M261 204 C284 180 302 155 307 133" fill="none" stroke="#F1E8FF" stroke-opacity=".48" stroke-width="2.5" stroke-linecap="round"/>
+</g>
+<g transform="rotate(288 256 256)"><path d="M256 270 C227 239 167 196 179 131 C184 98 211 65 240 57 C247 55 250 70 256 80 C262 70 265 55 272 57 C301 65 328 98 333 131 C345 196 285 239 256 270Z" fill="url(#petal)" stroke="#AE91DA" stroke-width="2"/>
+<path d="M256 239 C250 184 244 135 256 97" fill="none" stroke="#F1E8FF" stroke-opacity=".48" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M252 213 C225 185 206 163 204 134" fill="none" stroke="#F1E8FF" stroke-opacity=".48" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M261 204 C284 180 302 155 307 133" fill="none" stroke="#F1E8FF" stroke-opacity=".48" stroke-width="2.5" stroke-linecap="round"/>
+</g>
+<circle cx="256" cy="256" r="34" fill="url(#heart)"/>
+<path d="M256 256 L256.00 203.00" stroke="#F3C98A" stroke-width="4" stroke-linecap="round"/><circle cx="256.00" cy="203.00" r="6" fill="#FFDEAB"/>
+<path d="M256 256 L287.15 213.12" stroke="#F3C98A" stroke-width="4" stroke-linecap="round"/><circle cx="287.15" cy="213.12" r="6" fill="#FFDEAB"/>
+<path d="M256 256 L306.41 239.62" stroke="#F3C98A" stroke-width="4" stroke-linecap="round"/><circle cx="306.41" cy="239.62" r="6" fill="#FFDEAB"/>
+<path d="M256 256 L306.41 272.38" stroke="#F3C98A" stroke-width="4" stroke-linecap="round"/><circle cx="306.41" cy="272.38" r="6" fill="#FFDEAB"/>
+<path d="M256 256 L287.15 298.88" stroke="#F3C98A" stroke-width="4" stroke-linecap="round"/><circle cx="287.15" cy="298.88" r="6" fill="#FFDEAB"/>
+<path d="M256 256 L256.00 309.00" stroke="#F3C98A" stroke-width="4" stroke-linecap="round"/><circle cx="256.00" cy="309.00" r="6" fill="#FFDEAB"/>
+<path d="M256 256 L224.85 298.88" stroke="#F3C98A" stroke-width="4" stroke-linecap="round"/><circle cx="224.85" cy="298.88" r="6" fill="#FFDEAB"/>
+<path d="M256 256 L205.59 272.38" stroke="#F3C98A" stroke-width="4" stroke-linecap="round"/><circle cx="205.59" cy="272.38" r="6" fill="#FFDEAB"/>
+<path d="M256 256 L205.59 239.62" stroke="#F3C98A" stroke-width="4" stroke-linecap="round"/><circle cx="205.59" cy="239.62" r="6" fill="#FFDEAB"/>
+<path d="M256 256 L224.85 213.12" stroke="#F3C98A" stroke-width="4" stroke-linecap="round"/><circle cx="224.85" cy="213.12" r="6" fill="#FFDEAB"/>
+<circle cx="256" cy="256" r="11" fill="#FFDEAB"/></svg>
