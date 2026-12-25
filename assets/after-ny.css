@@ -2126,6 +2126,8 @@ html.ny-m3e-animate .m3e-anim--shape {
   gap: 16px;
 }
 .m3e-hero-main {
+  position: relative;
+  z-index: 10;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -2144,8 +2146,27 @@ html.ny-m3e-animate .m3e-anim--shape {
 }
 @media (min-width: 861px) {
   .m3e-hero-side {
+    position: relative;
+    z-index: 1;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
     align-items: stretch;
+  }
+  .m3e-hero-side .m3e-scrubber-card {
+    align-content: center;
+  }
+  .m3e-hero-side .m3e-status-group {
+    grid-column: 1 / -1;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .m3e-hero-side .m3e-stat-tile--wide {
+    grid-column: auto;
+    border-radius: 24px 10px 10px 24px;
+  }
+  .m3e-hero-side .m3e-stat-tile:nth-child(2) {
+    border-radius: 10px;
+  }
+  .m3e-hero-side .m3e-stat-tile:nth-child(3) {
+    border-radius: 10px 24px 24px 10px;
   }
 }
 
