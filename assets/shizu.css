@@ -70,6 +70,7 @@
   body {
     margin: 0;
     min-height: 100vh;
+    min-height: 100svh;
     background: var(--c-surface);
     color: var(--c-on-surface);
     font: 400 16px/1.6 var(--font-body);
@@ -108,12 +109,12 @@
     position: fixed; inset: 0; width: 100%; height: 100%;
     z-index: 0; pointer-events: none;
   }
-  .page { position: relative; z-index: 1; }
+  .page { position: relative; z-index: 1; padding-bottom: env(safe-area-inset-bottom); }
   .container { width: min(var(--page-max), 100% - var(--gutter) * 2); margin-inline: auto; }
   section { margin-top: var(--section-gap); }
 
   .display {
-    font: 800 clamp(54px, 12vw, 120px)/0.95 var(--font-display);
+    font: 800 clamp(44px, 12vw, 120px)/0.95 var(--font-display);
     letter-spacing: -0.03em;
     color: var(--c-primary);
   }
@@ -382,11 +383,70 @@
   }
   .nav .btn { width: 100%; padding-inline: 8px; font-size: 13px; }
   @media (max-width: 600px) {
-    html { scroll-padding-top: 184px; }
-    .appbar__row { flex-wrap: wrap; padding-block: 12px; }
-    .nav { width: 100%; justify-content: space-between; }
-    .nav { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    .nav .btn { padding-inline: 6px; font-size: 13px; }
+    html { scroll-padding-top: 132px; }
+    .appbar {
+      padding-top: env(safe-area-inset-top);
+      padding-inline: env(safe-area-inset-left) env(safe-area-inset-right);
+    }
+    .appbar__row {
+      flex-wrap: wrap;
+      padding-block: 10px;
+      gap: var(--sp-2);
+    }
+    .nav {
+      width: 100%;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--sp-1);
+    }
+    .nav .btn {
+      padding-inline: 6px;
+      font-size: 13px;
+      white-space: nowrap;
+      min-height: 44px;
+    }
+    .hero {
+      padding-top: clamp(24px, 6vw, 44px);
+      gap: var(--sp-5);
+    }
+    .hero__mark {
+      justify-self: center;
+      width: clamp(132px, 44vw, 210px);
+    }
+    .hero__text { gap: var(--sp-4); }
+    .status {
+      margin-top: var(--sp-5);
+      padding: var(--sp-4);
+      gap: var(--sp-3) var(--sp-4);
+    }
+    .status dd {
+      font-size: 17px;
+      overflow-wrap: anywhere;
+    }
+    .developer-card {
+      padding: var(--sp-4) var(--sp-4) var(--sp-5);
+      gap: var(--sp-4);
+    }
+    .dev-avatar { --size: 88px; }
+    .dev-name { font-size: clamp(24px, 7vw, 32px); }
+    .dev-description { font-size: 15px; line-height: 1.6; }
+    .dev-quote {
+      padding: var(--sp-3) var(--sp-4);
+      font-size: clamp(16px, 4.4vw, 20px);
+    }
+    .download { padding: var(--sp-4); }
+    .m3-dialog-container {
+      padding: max(12px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+    }
+    .m3-dialog {
+      padding: var(--sp-4) var(--sp-4) var(--sp-5);
+      border-radius: 24px;
+      max-height: calc(100svh - 24px);
+      overflow-y: auto;
+    }
+    .dialog-user-hero { gap: var(--sp-3); }
+    .dialog-avatar { --size: 64px; }
+    .dialog-user-name { font-size: 20px; }
+    .dialog-bio-box { padding: var(--sp-3) var(--sp-4); }
     .btn-close-compact { width: 44px; height: 44px; }
     .btn--sm { min-height: 44px; }
     .glitch-server-badge { max-width: 100%; overflow-wrap: anywhere; }
@@ -1028,6 +1088,7 @@
 
 .page--404 {
   min-height: 100vh;
+  min-height: 100svh;
   display: flex;
   flex-direction: column;
 }
@@ -1090,6 +1151,13 @@
   gap: var(--sp-3);
 }
 @media (max-width: 520px) {
+  .error-card {
+    padding: 24px 18px;
+    border-radius: 24px;
+  }
+  .error-code {
+    font-size: clamp(64px, 22vw, 112px);
+  }
   .error-actions {
     width: 100%;
     flex-direction: column;
