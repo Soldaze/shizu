@@ -1897,10 +1897,10 @@ html.ny-m3e-animate .m3e-anim--shape {
   border: 1px solid transparent;
   cursor: pointer;
   user-select: none;
-  transition: transform 0.38s var(--m3e-spring-spatial),
-              border-radius 0.35s var(--m3e-spring-spatial),
-              background-color 0.3s var(--m3e-effects),
-              color 0.3s var(--m3e-effects);
+  transition: transform 0.22s var(--m3e-effects),
+              border-radius 0.24s var(--m3e-effects),
+              background-color 0.18s var(--m3e-effects),
+              color 0.18s var(--m3e-effects);
 }
 .m3e-btn::before {
   content: '';
@@ -2155,15 +2155,11 @@ html.ny-m3e-animate .m3e-anim--shape {
   border-radius: 999px;
   background: var(--m3-tertiary-container);
   color: var(--m3-on-tertiary-container);
-  font: 600 12px/1 var(--font-body);
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  font: 600 13px/1 var(--font-body);
+  letter-spacing: 0.01em;
 }
 .m3e-eyebrow-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--m3-tertiary);
+  display: none;
 }
 
 .m3e-display {
@@ -2495,11 +2491,7 @@ html.ny-m3e-animate .m3e-anim--shape {
   margin-bottom: 4px;
 }
 .m3e-stat-tile__k::before {
-  content: '';
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--m3-primary);
+  display: none;
 }
 .m3e-stat-tile__v {
   font: 700 17px/1.25 var(--font-body);
@@ -2581,9 +2573,8 @@ html.ny-m3e-animate .m3e-anim--shape {
   gap: 6px;
 }
 .m3e-quote__tag {
-  font: 700 11px/1 var(--font-body);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font: 600 13px/1 var(--font-body);
+  letter-spacing: 0.01em;
   color: var(--m3-tertiary);
 }
 
@@ -2717,10 +2708,10 @@ html.ny-m3e-animate .m3e-anim--shape {
   border: 1px solid color-mix(in srgb, var(--m3-outline-variant) 50%, transparent);
   text-align: left;
   cursor: pointer;
-  transition: transform 0.44s var(--m3e-spring-spatial),
-              border-radius 0.44s var(--m3e-spring-spatial),
-              background-color 0.22s var(--m3e-effects),
-              border-color 0.22s var(--m3e-effects);
+  transition: transform 0.22s var(--m3e-effects),
+              border-radius 0.24s var(--m3e-effects),
+              background-color 0.18s var(--m3e-effects),
+              border-color 0.18s var(--m3e-effects);
 }
 .m3e-member-card[hidden] {
   display: none;

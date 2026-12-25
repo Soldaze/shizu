@@ -114,8 +114,8 @@
   section { margin-top: var(--section-gap); }
 
   .display {
-    font: 800 clamp(44px, 12vw, 120px)/0.95 var(--font-display);
-    letter-spacing: -0.03em;
+    font: 800 clamp(48px, 11vw, 116px)/0.92 var(--font-display);
+    letter-spacing: -0.04em;
     color: var(--c-primary);
   }
   .headline {
@@ -130,9 +130,8 @@
     max-width: 54ch;
   }
   .eyebrow {
-    font: 600 13px/1.3 var(--font-body);
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
+    font: 600 14px/1.3 var(--font-body);
+    letter-spacing: 0.01em;
     color: var(--c-primary);
   }
   .accent { color: var(--c-primary); font-weight: 600; }
@@ -204,10 +203,10 @@
     cursor: pointer;
     user-select: none;
     -webkit-tap-highlight-color: transparent;
-    transition: transform 0.25s var(--ease-spring),
-                border-radius 0.3s var(--ease-spring),
-                background-color 0.2s,
-                border-color 0.2s;
+    transition: transform 0.2s var(--ease-spring-soft),
+                border-radius 0.22s var(--ease-spring-soft),
+                background-color 0.18s var(--ease-spring-soft),
+                border-color 0.18s var(--ease-spring-soft);
   }
   .btn::before {
     content: '';
@@ -352,7 +351,8 @@
     position: sticky;
     top: 0;
     z-index: 30;
-    background: rgba(23, 19, 31, 0.9);
+    background: rgba(23, 19, 31, 0.86);
+    border-bottom: 1px solid rgba(75, 68, 89, 0.45);
     backdrop-filter: blur(14px);
     -webkit-backdrop-filter: blur(14px);
   }
@@ -367,8 +367,9 @@
     display: inline-flex;
     align-items: center;
     gap: var(--sp-2);
-    font: 700 19px/1 var(--font-display);
-    transition: opacity 0.2s, transform 0.25s var(--ease-spring);
+    font: 800 20px/1 var(--font-display);
+    letter-spacing: -0.02em;
+    transition: opacity 0.2s var(--ease-spring-soft), transform 0.22s var(--ease-spring-soft);
   }
   .brand:hover {
     transform: scale(1.03);
@@ -524,12 +525,7 @@
     gap: var(--sp-2);
   }
   .status dt::before {
-    content: '';
-    display: inline-block;
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: var(--c-primary);
+    display: none;
   }
   .status dd {
     font: 600 clamp(18px, 2.2vw, 22px)/1.3 var(--font-body);
@@ -645,8 +641,8 @@
     background: var(--c-surface-container-high);
     font-style: normal;
     color: var(--c-on-surface);
-    font-size: clamp(20px, 2.8vw, 24px);
-    line-height: 1.5;
+    font-size: clamp(16px, 2vw, 19px);
+    line-height: 1.55;
   }
 
   .participants-grid {
@@ -680,8 +676,8 @@
     cursor: pointer;
     user-select: none;
     -webkit-tap-highlight-color: transparent;
-    transition: transform 0.35s var(--ease-spring),
-                background-color 0.25s var(--ease-standard);
+    transition: transform 0.22s var(--ease-spring-soft),
+                background-color 0.18s var(--ease-spring-soft);
     overflow: hidden;
   }
   .player-card:hover {
@@ -851,9 +847,8 @@
     padding-bottom: var(--sp-3);
   }
   .m3-dialog__title-tag {
-    font: 600 13px/1 var(--font-body);
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
+    font: 600 14px/1 var(--font-body);
+    letter-spacing: 0.01em;
     color: var(--c-primary);
   }
 
@@ -885,7 +880,7 @@
   .dialog-user-username {
     font-size: 14px;
     color: var(--c-outline);
-    font-family: monospace;
+    font-variant-numeric: tabular-nums;
   }
   .dialog-user-role {
     font-size: 15px;
@@ -917,9 +912,8 @@
     padding: var(--sp-4) var(--sp-5);
   }
   .dialog-bio-label {
-    font: 600 12px/1 var(--font-body);
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
+    font: 600 13px/1 var(--font-body);
+    letter-spacing: 0.01em;
     color: var(--c-on-surface-variant);
     margin-bottom: var(--sp-2);
   }
