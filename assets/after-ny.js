@@ -9,8 +9,13 @@
   const PROFILE_CONFIG = {
     ownerDiscordId: '648848722452545557',
     ownerName: 'Sol daze`',
-    ownerAvatar: 'assets/soldaze-github.jpg',
-    ownerStatus: '«Сегодня ночью я курю, похуй, что будет завтра»',
+    ownerAvatar: 'assets/soldaze-github.jpg?v=2',
+    ownerStatus: [
+      '«Где же найти ту самую?',
+      'Ye-yeah, bae, I\'m down to you',
+      'Подарю тебе всю жизнь свою',
+      'Я-я подарю жизнь, клянусь»'
+    ].join('\n'),
     membersApi: 'https://shizu.reineemedia.workers.dev/',
     downloadUrl: 'https://github.com/Soldaze/shizu/releases/download/game/shizu.zip',
     repoUrl: 'https://github.com/Soldaze/shizu',
@@ -22,12 +27,12 @@
       date: '1 янв 2027 в 00:05',
       likes: 4,
       text: [
-        'С наступившим, странник.',
+        'С Новым годом, странник.',
         '',
-        'Если ты видишь эту страницу — полночь уже прошла и старый дизайн отвалился.',
-        'Ниже подтягиваются последние коммиты проекта, игру всё так же можно скачать слева, а в списке участников можно открыть профиль любого из ребят.',
+        'Куранты отгремели, и сайт внезапно откатился куда-то в 2008-й.',
+        'Новогодняя ночь, тёплый экран и тишина за окном — самое время немного здесь посидеть и забрать Shizu, если ещё не успел.',
         '',
-        'Сюда я ещё допишу кое-что интересное.'
+        'Спасибо всем, кто был рядом в этом году. Увидимся через пять минут.'
       ].join('\n')
     },
     fallbackCommits: [
@@ -426,6 +431,182 @@
     }));
   }
 
+  function buildLostikBrandSvg() {
+    const ns = 'http://www.w3.org/2000/svg';
+    const svg = document.createElementNS(ns, 'svg');
+    svg.setAttribute('viewBox', '0 0 216 64');
+    svg.setAttribute('class', 'ow-brand-svg');
+    svg.setAttribute('shape-rendering', 'crispEdges');
+    svg.setAttribute('aria-hidden', 'true');
+
+    const letterRects = [
+      /* s */
+      [26, 26, 16, 4], [22, 30, 4, 4], [26, 34, 12, 4], [38, 38, 4, 4], [22, 42, 16, 4],
+      /* h */
+      [50, 18, 4, 28], [54, 26, 12, 4], [66, 30, 4, 16],
+      /* i */
+      [86, 18, 4, 4], [82, 26, 8, 4], [86, 30, 4, 12], [82, 42, 12, 4],
+      /* z */
+      [104, 26, 20, 4], [116, 30, 4, 4], [112, 34, 4, 4], [108, 38, 4, 4], [104, 42, 20, 4],
+      /* u */
+      [134, 26, 4, 16], [150, 26, 4, 20], [138, 42, 12, 4]
+    ].map(([x, y, w, h]) => `<rect x="${x}" y="${y}" width="${w}" height="${h}"/>`).join('');
+
+    const starRects = [
+      [176, 14, 3, 15], [170, 20, 15, 3],
+      [172, 16, 3, 3], [180, 16, 3, 3],
+      [172, 24, 3, 3], [180, 24, 3, 3]
+    ].map(([x, y, w, h]) => `<rect x="${x}" y="${y}" width="${w}" height="${h}"/>`).join('');
+
+    /* Stepped pixel snow caps on top & bottom brackets */
+    const snowCaps = [
+      /* top left small */
+      '<rect x="44" y="4" width="22" height="2" fill="#f7f5fb"/><rect x="48" y="2" width="14" height="2" fill="#ffffff"/>',
+      '<rect x="46" y="6" width="18" height="2" fill="#c7cadb"/>',
+      /* top middle */
+      '<rect x="80" y="4" width="16" height="2" fill="#f7f5fb"/><rect x="84" y="2" width="8" height="2" fill="#ffffff"/>',
+      '<rect x="82" y="6" width="12" height="1" fill="#c7cadb"/>',
+      /* top right wide */
+      '<rect x="128" y="4" width="40" height="2" fill="#f7f5fb"/><rect x="134" y="2" width="18" height="2" fill="#ffffff"/><rect x="156" y="2" width="8" height="2" fill="#ffffff"/>',
+      '<rect x="130" y="6" width="36" height="2" fill="#c7cadb"/>',
+      /* top far right */
+      '<rect x="180" y="4" width="28" height="2" fill="#f7f5fb"/><rect x="186" y="2" width="16" height="2" fill="#ffffff"/>',
+      '<rect x="182" y="6" width="24" height="2" fill="#c7cadb"/>',
+      /* bottom left */
+      '<rect x="10" y="56" width="26" height="2" fill="#f7f5fb"/><rect x="14" y="54" width="16" height="2" fill="#ffffff"/>',
+      '<rect x="12" y="58" width="22" height="1" fill="#c7cadb"/>',
+      /* bottom right */
+      '<rect x="152" y="56" width="34" height="2" fill="#f7f5fb"/><rect x="158" y="54" width="14" height="2" fill="#ffffff"/><rect x="176" y="54" width="6" height="2" fill="#ffffff"/>',
+      '<rect x="154" y="58" width="30" height="1" fill="#c7cadb"/>'
+    ].join('');
+
+    /* Stepped pixel-art Santa hat on the top-left corner */
+    const santaHat = [
+      /* hat red body + dark edge */
+      '<rect x="6" y="6" width="12" height="2" fill="#a81d2f"/>',
+      '<rect x="4" y="8" width="16" height="2" fill="#d92b43"/>',
+      '<rect x="8" y="8" width="6" height="2" fill="#ff546b"/>',
+      '<rect x="4" y="10" width="18" height="2" fill="#d92b43"/>',
+      '<rect x="10" y="10" width="6" height="2" fill="#ff546b"/>',
+      '<rect x="6" y="12" width="18" height="2" fill="#c82339"/>',
+      '<rect x="12" y="12" width="6" height="2" fill="#e93d54"/>',
+      '<rect x="6" y="14" width="20" height="2" fill="#a81d2f"/>',
+      '<rect x="14" y="14" width="6" height="2" fill="#d92b43"/>',
+      '<rect x="2" y="10" width="2" height="4" fill="#a81d2f"/>',
+      /* fluffy white brim */
+      '<rect x="8" y="16" width="20" height="4" fill="#ffffff"/>',
+      '<rect x="10" y="15" width="16" height="1" fill="#ffffff"/>',
+      '<rect x="8" y="20" width="18" height="2" fill="#d6daea"/>',
+      /* pom-pom hanging left */
+      '<rect x="0" y="12" width="6" height="6" fill="#ffffff"/>',
+      '<rect x="2" y="10" width="2" height="2" fill="#ffffff"/>',
+      '<rect x="0" y="18" width="4" height="2" fill="#d6daea"/>'
+    ].join('');
+
+    svg.innerHTML = [
+      '<path d="M6 20V6H210V20M6 48V58H210V48" fill="none" stroke="var(--ow-accent)" stroke-width="1"/>',
+      `<g fill="var(--ow-accent)">${letterRects}</g>`,
+      `<g fill="var(--ow-muted)">${starRects}</g>`,
+      snowCaps,
+      santaHat
+    ].join('');
+    return svg;
+  }
+
+  function buildEdgeSnow(sideClass) {
+    const box = el('div', sideClass ? `ow-snow-edge ${sideClass}` : 'ow-snow-edge');
+    box.setAttribute('aria-hidden', 'true');
+    const seeds = [
+      [8, 1, 11, -1, 12], [22, 2, 14, -6, -10], [38, 3, 10, -3, 8],
+      [54, 1, 15, -9, -14], [69, 2, 12, -4, 11], [83, 3, 13, -7, -9],
+      [15, 2, 16, -12, 7], [46, 1, 11, -8, -11], [76, 2, 14, -2, 13]
+    ];
+    seeds.forEach(([leftPct, kind, dur, delay, sway]) => {
+      const f = el('i', `ow-flake ow-flake--${kind}`);
+      f.style.left = `${leftPct}%`;
+      f.style.setProperty('--dur', `${dur}s`);
+      f.style.setProperty('--delay', `${delay}s`);
+      f.style.setProperty('--sway', `${sway}px`);
+      box.append(f);
+    });
+    return box;
+  }
+
+  function buildGarlandSvg() {
+    const ns = 'http://www.w3.org/2000/svg';
+    const svg = document.createElementNS(ns, 'svg');
+    svg.setAttribute('viewBox', '0 0 460 62');
+    svg.setAttribute('preserveAspectRatio', 'xMidYMid meet');
+    svg.setAttribute('class', 'ow-garland');
+    svg.setAttribute('shape-rendering', 'crispEdges');
+    svg.setAttribute('aria-hidden', 'true');
+
+    /* 3 stepped pixel wire swags + tiny snow specks */
+    const wireSegs = [];
+    const anchors = [[4, 4], [156, 4], [308, 4], [456, 4]];
+    for (let s = 0; s < anchors.length - 1; s++) {
+      const [x0, y0] = anchors[s];
+      const [x1, y1] = anchors[s + 1];
+      wireSegs.push(`<rect x="${x0 - 2}" y="${y0 - 2}" width="4" height="4" fill="#4f4f5c"/>`);
+      for (let x = x0; x <= x1; x += 4) {
+        const t = (x - x0) / (x1 - x0);
+        const y = Math.round((y0 + Math.sin(t * Math.PI) * 20) / 2) * 2;
+        wireSegs.push(`<rect x="${x}" y="${y}" width="4" height="2" fill="#0b0b0f"/>`);
+        wireSegs.push(`<rect x="${x}" y="${y - 2}" width="4" height="2" fill="#4a4a57"/>`);
+        if ((x + s * 7) % 36 === 0 && t > 0.15 && t < 0.85) {
+          wireSegs.push(`<rect x="${x}" y="${y - 4}" width="6" height="2" fill="#e8eaf5"/>`);
+        }
+      }
+    }
+    wireSegs.push('<rect x="454" y="2" width="4" height="4" fill="#4f4f5c"/>');
+
+    /* Pointed pixel-art Christmas bulbs with soft radial glow */
+    const palette = [
+      ['#ff3b52', '#ff8b99', '#8f1325'],
+      ['#ffb82e', '#ffe38a', '#9c6200'],
+      ['#3b9eff', '#9ad0ff', '#164c8f'],
+      ['#34d9b2', '#9ef5df', '#0e7861'],
+      ['#ff6ea8', '#ffb8d6', '#912255']
+    ];
+    const bulbPositions = [
+      [34, 15, 0], [66, 22, 1], [100, 24, 2], [132, 18, 3],
+      [184, 16, 0], [218, 23, 1], [250, 23, 4], [284, 16, 1],
+      [338, 16, 3], [370, 23, 0], [404, 22, 2], [434, 15, 3]
+    ];
+
+    const glows = [];
+    const bulbs = [];
+    bulbPositions.forEach(([cx, topY, pIdx]) => {
+      const [main, light, dark] = palette[pIdx];
+      glows.push(`<circle cx="${cx}" cy="${topY + 12}" r="18" fill="${main}" opacity="0.16" shape-rendering="auto"/>`);
+      bulbs.push(
+        `<g class="ow-garland-bulb">` +
+        /* socket cap */
+        `<rect x="${cx - 2}" y="${topY}" width="4" height="4" fill="#23232b"/>` +
+        `<rect x="${cx - 4}" y="${topY + 4}" width="8" height="4" fill="#3a3a45"/>` +
+        `<rect x="${cx - 2}" y="${topY + 4}" width="2" height="2" fill="#7c7c8c"/>` +
+        /* faceted pixel bulb */
+        `<rect x="${cx - 4}" y="${topY + 8}" width="8" height="2" fill="${dark}"/>` +
+        `<rect x="${cx - 6}" y="${topY + 10}" width="12" height="8" fill="${main}"/>` +
+        `<rect x="${cx - 4}" y="${topY + 18}" width="8" height="4" fill="${main}"/>` +
+        `<rect x="${cx - 2}" y="${topY + 22}" width="4" height="2" fill="${dark}"/>` +
+        /* highlights & glint */
+        `<rect x="${cx - 4}" y="${topY + 10}" width="4" height="6" fill="${light}"/>` +
+        `<rect x="${cx - 2}" y="${topY + 10}" width="2" height="2" fill="#ffffff"/>` +
+        `<rect x="${cx + 4}" y="${topY + 12}" width="2" height="6" fill="${dark}"/>` +
+        `</g>`
+      );
+    });
+
+    /* Tiny scattered pixel stars/snowflakes behind garland */
+    const specks = [
+      [18, 42], [86, 48], [148, 36], [202, 50], [268, 44], [322, 52], [388, 40], [444, 48]
+    ].map(([x, y]) => `<rect x="${x}" y="${y}" width="2" height="2" fill="#e6e6f0" opacity="0.65"/>`).join('');
+
+    svg.innerHTML = specks + glows.join('') + wireSegs.join('') + bulbs.join('');
+    return svg;
+  }
+
   function renderOldWall() {
     if (document.getElementById('oldweb-root')) return;
 
@@ -448,54 +629,83 @@
     };
 
     let members = [defaultOwner];
-    let commits = [];
+    let commits = PROFILE_CONFIG.fallbackCommits.map(c => ({ ...c, author: PROFILE_CONFIG.ownerName }));
     let currentView = 'profile';
     let currentKey = PROFILE_CONFIG.ownerDiscordId;
+    let feedTab = 'all';
+    let peopleQuery = '';
     const localPostsByProfile = new Map();
 
     const root = el('div', 'ow');
     root.id = 'oldweb-root';
-
+    root.append(buildEdgeSnow(''), buildEdgeSnow('is-right'));
     const wrap = el('div', 'ow-wrap');
 
+    /* ============================================================
+       HEADER (shizu* + SANTA HAT + FAIRY LIGHT GARLAND + LINKS)
+       ============================================================ */
     const header = el('header', 'ow-header');
-    const wordmarkBtn = el('button', 'ow-wordmark-btn');
-    wordmarkBtn.type = 'button';
-    wordmarkBtn.setAttribute('aria-label', 'Shizu — моя страница');
-    wordmarkBtn.append(buildWordmarkSvg());
-    wordmarkBtn.addEventListener('click', () => openProfile(PROFILE_CONFIG.ownerDiscordId));
+    const brandBtn = el('button', 'ow-brand-box');
+    brandBtn.type = 'button';
+    brandBtn.setAttribute('aria-label', 'Shizu — профиль');
+    brandBtn.append(buildLostikBrandSvg());
+    brandBtn.addEventListener('click', () => openProfile(PROFILE_CONFIG.ownerDiscordId));
 
     const headerLinks = el('div', 'ow-header-links');
-    const hHome = el('button', 'ow-header-link', 'моя страница');
-    hHome.type = 'button';
-    hHome.addEventListener('click', () => openProfile(PROFILE_CONFIG.ownerDiscordId));
+    const hFeed = el('button', 'ow-header-link', 'Лента');
+    hFeed.type = 'button';
+    hFeed.addEventListener('click', () => openFeed());
 
-    const hMembers = el('button', 'ow-header-link', 'участники');
-    hMembers.type = 'button';
-    hMembers.addEventListener('click', () => openDirectory());
+    const hBack = el('button', 'ow-header-link', '< Профиль');
+    hBack.type = 'button';
+    hBack.addEventListener('click', () => openProfile(PROFILE_CONFIG.ownerDiscordId));
 
-    const hDl = el('a', 'ow-header-link', 'скачать игру');
-    hDl.href = PROFILE_CONFIG.downloadUrl;
-    hDl.rel = 'noopener';
+    const hBell = el('button', 'ow-notif-btn');
+    hBell.type = 'button';
+    hBell.title = 'Новогоднее уведомление: 00:05';
+    hBell.append(document.createTextNode('🔔'), el('span', 'ow-notif-badge', '1'));
 
-    headerLinks.append(hHome, hMembers, hDl);
+    const hUser = el('button', 'ow-header-link', PROFILE_CONFIG.ownerName);
+    hUser.type = 'button';
+    hUser.addEventListener('click', () => openProfile(PROFILE_CONFIG.ownerDiscordId));
+
+    headerLinks.append(hFeed, hBack, hBell, hUser);
     if (getPreviewMode()) {
-      const exitLink = el('a', 'ow-header-link', 'вернуть 2026');
+      const exitLink = el('a', 'ow-header-link', 'выйти');
       exitLink.href = location.pathname;
       headerLinks.append(exitLink);
     }
-
-    header.append(wordmarkBtn, headerLinks);
+    header.append(brandBtn, buildGarlandSvg(), headerLinks);
     wrap.append(header);
 
+    /* ============================================================
+       3-COLUMN BODY (LEFT NAV | CENTER | RIGHT SIDEBAR)
+       ============================================================ */
     const body = el('div', 'ow-body');
+
+    /* Left Sidebar */
+    const leftAside = el('aside', 'ow-left');
+    const miniMe = el('div', 'ow-mini-me');
+    const miniAva = el('img', 'ow-mini-me__ava');
+    miniAva.src = PROFILE_CONFIG.ownerAvatar;
+    miniAva.alt = PROFILE_CONFIG.ownerName;
+    const miniTxt = el('div');
+    miniTxt.append(
+      el('div', 'ow-mini-me__name', PROFILE_CONFIG.ownerName),
+      el('div', 'ow-mini-me__handle', '@soldaze')
+    );
+    miniMe.append(miniAva, miniTxt);
 
     const sideNav = el('nav', 'ow-side-nav');
     sideNav.setAttribute('aria-label', 'Навигация');
 
-    const navMyPage = el('button', 'ow-side-nav__item', 'Моя страница');
-    navMyPage.type = 'button';
-    navMyPage.addEventListener('click', () => openProfile(PROFILE_CONFIG.ownerDiscordId));
+    const navProfile = el('button', 'ow-side-nav__item', 'Профиль');
+    navProfile.type = 'button';
+    navProfile.addEventListener('click', () => openProfile(PROFILE_CONFIG.ownerDiscordId));
+
+    const navFeed = el('button', 'ow-side-nav__item', 'Лента');
+    navFeed.type = 'button';
+    navFeed.addEventListener('click', () => openFeed());
 
     const navMembers = el('button', 'ow-side-nav__item');
     navMembers.type = 'button';
@@ -503,33 +713,102 @@
     navMembers.append(document.createTextNode('Участники'), navMembersCount);
     navMembers.addEventListener('click', () => openDirectory());
 
-    const navDownload = el('a', 'ow-side-nav__item', 'Скачать игру');
-    navDownload.href = PROFILE_CONFIG.downloadUrl;
-    navDownload.rel = 'noopener';
+    const navAudio = el('button', 'ow-side-nav__item', 'Аудиозаписи');
+    navAudio.type = 'button';
+    navAudio.addEventListener('click', () => {
+      const aPanel = root.querySelector('#ow-audio-panel');
+      if (aPanel) aPanel.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
 
-    const navGithub = el('a', 'ow-side-nav__item', 'GitHub');
-    navGithub.href = PROFILE_CONFIG.repoUrl;
-    navGithub.target = '_blank';
-    navGithub.rel = 'noopener';
+    const navDl = el('a', 'ow-side-nav__item', 'Скачать игру');
+    navDl.href = PROFILE_CONFIG.downloadUrl;
+    navDl.rel = 'noopener';
 
-    sideNav.append(navMyPage, navMembers, navDownload, navGithub);
+    const navGh = el('a', 'ow-side-nav__item', 'GitHub');
+    navGh.href = PROFILE_CONFIG.repoUrl;
+    navGh.target = '_blank';
+    navGh.rel = 'noopener';
 
-    const sideCol = el('div', 'ow-side-col');
-    const sideMeta = el('div', 'ow-side-meta');
-    const sideOnlineVal = el('span', 'ow-side-meta__val', '1');
-    const r1 = el('div', 'ow-side-meta__row');
-    r1.append(el('span', null, 'В сети:'), sideOnlineVal);
-    const r2 = el('div', 'ow-side-meta__row');
-    r2.append(el('span', null, 'Релиз:'), el('span', 'ow-side-meta__val', 'v1.0'));
-    const r3 = el('div', 'ow-side-meta__row');
-    r3.append(el('span', null, 'Узел:'), el('span', 'ow-side-meta__val', '2008'));
-    sideMeta.append(r1, r2, r3);
-    sideCol.append(sideNav, sideMeta);
+    sideNav.append(navProfile, navFeed, navMembers, navAudio, navDl, navGh);
+    leftAside.append(miniMe, sideNav);
 
-    const mainArea = el('main');
-    body.append(sideCol, mainArea);
+    /* Center Column */
+    const centerCol = el('main', 'ow-center');
+
+    /* Right Sidebar (Люди + Подборка + Сообщества) */
+    const rightAside = el('aside', 'ow-right');
+
+    const peoplePanel = el('section', 'ow-panel');
+    const peopleHead = el('div', 'ow-panel-heading');
+    const peopleCount = el('span', 'ow-panel-heading__meta', '1');
+    const peopleAllBtn = el('button', 'ow-header-link', 'Все');
+    peopleAllBtn.type = 'button';
+    peopleAllBtn.addEventListener('click', () => openDirectory());
+    const pHeadLeft = el('span');
+    pHeadLeft.append(document.createTextNode('Люди '), peopleCount);
+    peopleHead.append(pHeadLeft, peopleAllBtn);
+
+    const searchRow = el('div', 'ow-search-row');
+    const searchInput = document.createElement('input');
+    searchInput.type = 'text';
+    searchInput.placeholder = 'Поиск';
+    const searchBtn = el('button', 'ow-btn', 'Найти');
+    searchBtn.type = 'button';
+    searchRow.append(searchInput, searchBtn);
+
+    const peopleList = el('div', 'ow-people-list');
+    peoplePanel.append(peopleHead, searchRow, peopleList);
+
+    /* Right: Audio Playlist ("Подборка") */
+    const audioPanel = el('section', 'ow-panel');
+    audioPanel.id = 'ow-audio-panel';
+    const audioHead = el('div', 'ow-panel-heading');
+    audioHead.append(document.createTextNode('Подборка'), el('span', 'ow-panel-heading__meta', '3'));
+    const audioList = el('div', 'ow-audio-list');
+    const owTracks = [
+      ['PHARAOH — Аллергия на клубнику', '2:48'],
+      ['PHARAOH — Unplugged 2', '3:14'],
+      ['PHARAOH — Клюква', '2:25']
+    ];
+    let activeTrack = 0;
+    const trackEls = [];
+    owTracks.forEach(([tName, tDur], idx) => {
+      const row = el('button', idx === 0 ? 'ow-audio-item is-playing' : 'ow-audio-item');
+      row.type = 'button';
+      const ico = el('span', null, idx === 0 ? '||' : '▶');
+      row.append(ico, el('span', 'ow-audio-title', tName), el('span', 'ow-audio-dur', tDur));
+      row.addEventListener('click', () => {
+        activeTrack = activeTrack === idx ? -1 : idx;
+        trackEls.forEach((it, j) => {
+          const on = j === activeTrack;
+          it.row.classList.toggle('is-playing', on);
+          it.ico.textContent = on ? '||' : '▶';
+        });
+      });
+      trackEls.push({ row, ico });
+      audioList.append(row);
+    });
+    audioPanel.append(audioHead, audioList);
+
+    /* Right: Communities ("Сообщества") */
+    const commPanel = el('section', 'ow-panel');
+    const commHead = el('div', 'ow-panel-heading');
+    commHead.append(document.createTextNode('Сообщества'), el('span', 'ow-panel-heading__meta', '2'));
+    const commList = el('div', 'ow-comm-list');
+    [['MavAlliance', 'Арки I & III'], ['Движники DBD', 'Арка II']].forEach(([n, s]) => {
+      const r = el('div', 'ow-comm-row');
+      r.append(el('strong', null, n), el('span', null, s));
+      commList.append(r);
+    });
+    commPanel.append(commHead, commList);
+
+    rightAside.append(peoplePanel, audioPanel, commPanel);
+    body.append(leftAside, centerCol, rightAside);
     wrap.append(body);
 
+    /* ============================================================
+       FOOTER BAR
+       ============================================================ */
     const footer = el('footer', 'ow-footer');
     const fDl = el('a', null, 'Скачать shizu.zip');
     fDl.href = PROFILE_CONFIG.downloadUrl;
@@ -539,19 +818,9 @@
     fGh.target = '_blank';
     fGh.rel = 'noopener';
 
-    footer.append(
-      el('span', null, 'shizu'),
-      el('span', null, '2027'),
-      fDl,
-      fGh
-    );
-
-    const footerRight = el('div', 'ow-footer__right');
     const themeBtn = el('button', 'ow-theme-btn');
     themeBtn.type = 'button';
     themeBtn.title = 'Переключить тему';
-    themeBtn.setAttribute('aria-label', 'Переключить светлую и тёмную тему');
-
     function syncThemeIcon() {
       const isLight = document.documentElement.dataset.owTheme === 'light';
       themeBtn.innerHTML = '';
@@ -560,11 +829,8 @@
     syncThemeIcon();
     themeBtn.addEventListener('click', () => {
       const nextLight = document.documentElement.dataset.owTheme !== 'light';
-      if (nextLight) {
-        document.documentElement.dataset.owTheme = 'light';
-      } else {
-        delete document.documentElement.dataset.owTheme;
-      }
+      if (nextLight) document.documentElement.dataset.owTheme = 'light';
+      else delete document.documentElement.dataset.owTheme;
       try { localStorage.setItem('shizu_ow_theme', nextLight ? 'light' : 'dark'); } catch {}
       syncThemeIcon();
     });
@@ -576,65 +842,204 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     });
 
-    footerRight.append(themeBtn, topLink);
-    footer.append(footerRight);
-    wrap.append(footer);
+    const footerEnd = el('div', 'ow-footer-end');
+    footerEnd.append(themeBtn, topLink);
 
+    footer.append(
+      el('span', null, 'shizu'),
+      el('span', null, '2027'),
+      fDl,
+      fGh,
+      el('span', null, 'Узел 2008'),
+      footerEnd
+    );
+    wrap.append(footer);
     root.append(wrap);
     document.body.append(root);
 
-    function syncNavState() {
+    /* ============================================================
+       HELPERS & RENDERERS
+       ============================================================ */
+    function renderPeopleSidebar() {
+      peopleCount.textContent = String(members.length);
       navMembersCount.textContent = String(members.length);
-      sideOnlineVal.textContent = String(members.length);
-      navMyPage.classList.toggle('is-active', currentView === 'profile' && currentKey === (members.find(isOwnerMember)?.discordId || PROFILE_CONFIG.ownerDiscordId));
-      navMembers.classList.toggle('is-active', currentView === 'members');
+      peopleList.innerHTML = '';
+      const q = peopleQuery.trim().toLowerCase();
+      const filtered = members.filter(m => {
+        if (!q) return true;
+        return getMemberDisplayName(m).toLowerCase().includes(q) ||
+          getMemberUsername(m).toLowerCase().includes(q) ||
+          (m.server || '').toLowerCase().includes(q);
+      });
+      filtered.forEach(m => {
+        const key = m.discordId || m.name;
+        const name = getMemberDisplayName(m);
+        const user = getMemberUsername(m) || (m.server || '@shizu');
+        const avaUrl = getMemberAvatar(m);
+
+        const btn = el('button', currentView === 'profile' && key === currentKey ? 'ow-person is-current' : 'ow-person');
+        btn.type = 'button';
+        const ava = el('div', 'ow-person__ava');
+        if (avaUrl) {
+          const img = document.createElement('img');
+          img.src = avaUrl;
+          img.alt = '';
+          img.loading = 'lazy';
+          img.onerror = () => { ava.textContent = initials(name); };
+          ava.append(img);
+        } else {
+          ava.textContent = initials(name);
+        }
+        const info = el('div', 'ow-person__info');
+        info.append(el('div', 'ow-person__name', name), el('div', 'ow-person__sub', user));
+        btn.append(ava, info);
+        btn.addEventListener('click', () => openProfile(key));
+        peopleList.append(btn);
+      });
     }
 
-    function renderDirectory() {
-      document.title = 'Участники — shizu';
-      mainArea.innerHTML = '';
+    searchInput.addEventListener('input', () => {
+      peopleQuery = searchInput.value;
+      renderPeopleSidebar();
+    });
+    searchBtn.addEventListener('click', () => {
+      peopleQuery = searchInput.value;
+      renderPeopleSidebar();
+    });
 
-      const panel = el('section', 'ow-panel');
-      const head = el('div', 'ow-panel-heading');
-      head.append(document.createTextNode('Участники'), el('span', 'ow-panel-heading__meta', `${members.length} чел.`));
-      const list = el('div', 'ow-directory');
+    function buildLostikPost({ author, handle, avatarUrl, date, text, commitMsg, commitUrl, likes = 4, views = 14, pinned = false, isBot = false }) {
+      const post = el('article', pinned ? 'ow-post ow-post--pinned' : 'ow-post');
+      if (isBot || !avatarUrl) {
+        post.append(el('div', 'ow-post__ava', isBot ? 'git' : initials(author)));
+      } else {
+        const img = el('img', 'ow-post__ava');
+        img.src = avatarUrl;
+        img.alt = '';
+        img.loading = 'lazy';
+        img.onerror = () => img.replaceWith(el('div', 'ow-post__ava', initials(author)));
+        post.append(img);
+      }
 
-      members.forEach(m => {
-        const key = m.discordId || m.name;
-        const displayName = getMemberDisplayName(m);
-        const username = getMemberUsername(m);
-        const avatarUrl = getMemberAvatar(m);
+      const content = el('div', 'ow-post__content');
+      const head = el('div', 'ow-post__head');
+      const left = el('div');
+      left.append(el('span', 'ow-post__author', author));
+      if (handle) left.append(el('span', 'ow-post__badge', handle));
+      head.append(left, el('span', 'ow-post__date', date));
+      content.append(head);
 
-        const row = el('div', 'ow-dir-row');
-        if (avatarUrl) {
-          const img = el('img', 'ow-dir-ava');
-          img.src = avatarUrl;
-          img.alt = displayName;
-          img.loading = 'lazy';
-          img.onerror = () => img.replaceWith(el('div', 'ow-dir-ava', initials(displayName)));
-          row.append(img);
-        } else {
-          row.append(el('div', 'ow-dir-ava', initials(displayName)));
+      if (text) content.append(el('div', 'ow-post__body', text));
+      if (commitMsg) content.append(el('div', 'ow-post__commit', commitMsg));
+
+      const actions = el('div', 'ow-post__actions');
+      const actL = el('div', 'ow-post__act-left');
+      let commentsWrap = null;
+      if (commitUrl) {
+        const link = el('a', null, 'Открыть коммит ↗');
+        link.href = commitUrl;
+        link.target = '_blank';
+        link.rel = 'noopener';
+        actL.append(link);
+      } else {
+        const commentItems = pinned ? [
+          {
+            author: PROFILE_CONFIG.ownerName,
+            avatarUrl: PROFILE_CONFIG.ownerAvatar,
+            date: '1 янв, 00:05',
+            text: 'К слову, этот ретро-дизайн вдохновлён сайтом ',
+            linkUrl: 'https://lostik.net',
+            linkLabel: 'https://lostik.net'
+          }
+        ] : [];
+        const commBtn = el('button', 'ow-like-link', `Комментарии${commentItems.length ? ` (${commentItems.length})` : ''}`);
+        commBtn.type = 'button';
+        actL.append(commBtn, el('span', null, 'Поделиться'), el('span', null, 'Цитировать'), el('span', null, `👁 ${views}`));
+
+        commentsWrap = el('div', 'ow-comments');
+        commentsWrap.hidden = true;
+        const cHead = el('div', 'ow-comments__head');
+        cHead.append(el('span', null, 'Комментарии'), el('span', null, 'Сначала старые'));
+        const cList = el('div');
+
+        function renderComments() {
+          cList.innerHTML = '';
+          commBtn.textContent = `Комментарии${commentItems.length ? ` (${commentItems.length})` : ''}`;
+          commentItems.forEach(cm => {
+            const row = el('div', 'ow-comment');
+            if (cm.avatarUrl) {
+              const cImg = el('img', 'ow-comment__ava');
+              cImg.src = cm.avatarUrl;
+              cImg.alt = cm.author;
+              cImg.onerror = () => cImg.replaceWith(el('div', 'ow-comment__ava', initials(cm.author)));
+              row.append(cImg);
+            } else {
+              row.append(el('div', 'ow-comment__ava', initials(cm.author)));
+            }
+            const body = el('div');
+            const meta = el('div', 'ow-comment__meta');
+            meta.append(el('strong', null, cm.author), document.createTextNode(cm.date));
+            const txtEl = el('div', 'ow-comment__text', cm.text);
+            if (cm.linkUrl) {
+              const lnk = el('a', null, cm.linkLabel || cm.linkUrl);
+              lnk.href = cm.linkUrl;
+              lnk.target = '_blank';
+              lnk.rel = 'noopener noreferrer';
+              txtEl.append(lnk);
+            }
+            body.append(meta, txtEl);
+            row.append(body);
+            cList.append(row);
+          });
         }
+        renderComments();
 
-        const info = el('div');
-        const nameBtn = el('button', 'ow-dir-name', displayName);
-        nameBtn.type = 'button';
-        nameBtn.addEventListener('click', () => openProfile(key));
-        info.append(nameBtn);
-        const subText = [username, m.server, m.role].filter(Boolean).join(' · ');
-        if (subText) info.append(el('div', 'ow-dir-sub', subText));
+        const cForm = el('form', 'ow-comment-form');
+        const cTa = document.createElement('textarea');
+        cTa.placeholder = 'Ваш комментарий...';
+        const cSub = el('button', 'ow-btn', 'Отправить');
+        cSub.type = 'submit';
+        cSub.style.alignSelf = 'flex-start';
+        cForm.append(cTa, cSub);
+        cForm.addEventListener('submit', e => {
+          e.preventDefault();
+          const val = cTa.value.trim();
+          if (!val) return;
+          commentItems.push({ author: 'Гость', date: 'только что', text: val });
+          cTa.value = '';
+          renderComments();
+        });
 
-        const openBtn = el('button', 'ow-btn', 'Открыть страницу');
-        openBtn.type = 'button';
-        openBtn.addEventListener('click', () => openProfile(key));
+        commBtn.addEventListener('click', () => {
+          commentsWrap.hidden = !commentsWrap.hidden;
+          if (!commentsWrap.hidden) cTa.focus();
+        });
+        commentsWrap.append(cHead, cList, cForm);
+      }
 
-        row.append(info, openBtn);
-        list.append(row);
+      let count = likes;
+      let liked = false;
+      const likeBtn = el('button', 'ow-like-link', `♡ ${count}`);
+      likeBtn.type = 'button';
+      likeBtn.addEventListener('click', () => {
+        liked = !liked;
+        count += liked ? 1 : -1;
+        likeBtn.classList.toggle('is-liked', liked);
+        likeBtn.textContent = `${liked ? '♥' : '♡'} ${count}`;
       });
 
-      panel.append(head, list);
-      mainArea.append(panel);
+      actions.append(actL, likeBtn);
+      content.append(actions);
+      if (commentsWrap) content.append(commentsWrap);
+      post.append(content);
+      return post;
+    }
+
+    function syncNavState() {
+      const ownerId = members.find(isOwnerMember)?.discordId || PROFILE_CONFIG.ownerDiscordId;
+      navProfile.classList.toggle('is-active', currentView === 'profile' && currentKey === ownerId);
+      navFeed.classList.toggle('is-active', currentView === 'feed');
+      navMembers.classList.toggle('is-active', currentView === 'members');
+      renderPeopleSidebar();
     }
 
     function renderProfile() {
@@ -643,20 +1048,17 @@
       const key = member.discordId || member.name;
       const isOwner = isOwnerMember(member);
       const displayName = isOwner ? PROFILE_CONFIG.ownerName : getMemberDisplayName(member);
-      const username = getMemberUsername(member);
-      const avatarUrl = getMemberAvatar(member);
-      const retroId = `id${String(idx + 1).padStart(6, '0')}`;
+      const username = getMemberUsername(member) || (isOwner ? '@soldaze' : '');
+      const avatarUrl = isOwner ? PROFILE_CONFIG.ownerAvatar : getMemberAvatar(member);
 
-      document.title = `${displayName} — shizu`;
-      mainArea.innerHTML = '';
+      document.title = `${displayName} — shizu*`;
+      centerCol.innerHTML = '';
 
-      const grid = el('div', 'ow-profile-grid');
+      /* Profile Card */
+      const profilePanel = el('section', 'ow-panel');
+      const topGrid = el('div', 'ow-profile-top');
 
-      const leftCol = el('div');
-
-      const portraitPanel = el('div', 'ow-panel');
-      const portraitBody = el('div', 'ow-panel-body');
-
+      const portraitCol = el('div', 'ow-portrait-col');
       const portraitWrap = el('div', 'ow-portrait-wrap');
       if (avatarUrl) {
         const img = el('img', 'ow-portrait');
@@ -670,396 +1072,275 @@
       } else {
         portraitWrap.append(el('span', 'ow-portrait-fallback', initials(displayName)));
       }
-      portraitBody.append(portraitWrap);
 
-      const onlineRow = el('div', 'ow-online-row');
-      onlineRow.append(el('span', 'ow-online-dot'), document.createTextNode(isOwner ? 'В сети · 00:05' : 'Был(а) в сети 1 янв'));
-      portraitBody.append(onlineRow);
-
-      const actions = el('div', 'ow-actions-stack');
+      const btns = el('div', 'ow-portrait-btns');
       if (isOwner) {
-        const dlBtn = el('a', 'ow-btn ow-btn--primary ow-btn--block', 'Скачать shizu.zip');
-        dlBtn.href = PROFILE_CONFIG.downloadUrl;
-        dlBtn.rel = 'noopener';
-
-        const ghBtn = el('a', 'ow-btn ow-btn--block', 'Репозиторий GitHub');
-        ghBtn.href = PROFILE_CONFIG.repoUrl;
-        ghBtn.target = '_blank';
-        ghBtn.rel = 'noopener';
-
-        actions.append(dlBtn, ghBtn);
+        const b1 = el('a', 'ow-btn ow-btn--primary', 'Скачать');
+        b1.href = PROFILE_CONFIG.downloadUrl;
+        b1.rel = 'noopener';
+        const b2 = el('a', 'ow-btn', 'GitHub');
+        b2.href = PROFILE_CONFIG.repoUrl;
+        b2.target = '_blank';
+        b2.rel = 'noopener';
+        btns.append(b1, b2);
       } else {
-        const backBtn = el('button', 'ow-btn ow-btn--primary ow-btn--block', `← ${PROFILE_CONFIG.ownerName}`);
-        backBtn.type = 'button';
-        backBtn.addEventListener('click', () => openProfile(PROFILE_CONFIG.ownerDiscordId));
-        actions.append(backBtn);
-
-        if (member.discordId) {
-          const dcBtn = el('a', 'ow-btn ow-btn--block', 'Профиль в Discord');
-          dcBtn.href = `https://discord.com/users/${member.discordId}`;
-          dcBtn.target = '_blank';
-          dcBtn.rel = 'noopener';
-          actions.append(dcBtn);
-        }
+        const b1 = el('button', 'ow-btn ow-btn--primary', '← Профиль');
+        b1.type = 'button';
+        b1.addEventListener('click', () => openProfile(PROFILE_CONFIG.ownerDiscordId));
+        const b2 = el('a', 'ow-btn', 'Discord');
+        b2.href = member.discordId ? `https://discord.com/users/${member.discordId}` : PROFILE_CONFIG.repoUrl;
+        b2.target = '_blank';
+        b2.rel = 'noopener';
+        btns.append(b1, b2);
       }
-      portraitBody.append(actions);
+      portraitCol.append(portraitWrap, btns);
 
-      const ratingPct = isOwner ? 100 : Math.max(84, 98 - idx * 2);
-      const rating = el('div', 'ow-rating');
-      const rHead = el('div', 'ow-rating__head');
-      rHead.append(el('span', null, 'Рейтинг'), el('span', 'ow-rating__val', `${ratingPct}%`));
-      const rBar = el('div', 'ow-rating__bar');
-      const rFill = el('div', 'ow-rating__fill');
-      rFill.style.width = `${ratingPct}%`;
-      rBar.append(rFill);
-      rating.append(rHead, rBar);
-      portraitBody.append(rating);
-
-      portraitPanel.append(portraitBody);
-      leftCol.append(portraitPanel);
-
-      const audioPanel = el('div', 'ow-panel');
-      const audioHead = el('div', 'ow-panel-heading');
-      audioHead.append(document.createTextNode('Аудиозаписи'), el('span', 'ow-panel-heading__meta', '3'));
-      const audioBody = el('div', 'ow-panel-body');
-      const audioList = el('div', 'ow-audio-list');
-      const owTracks = [
-        ['PHARAOH — Надеюсь у тебя нет аллергии на клубнику', '2:48'],
-        ['PHARAOH — Unplugged 2: Love Kills', '3:14'],
-        ['PHARAOH — Клюква', '2:25']
-      ];
-      let activeTrack = 0;
-      const trackEls = [];
-      owTracks.forEach(([tName, tDur], tIdx) => {
-        const row = el('button', tIdx === 0 ? 'ow-audio-item is-playing' : 'ow-audio-item');
-        row.type = 'button';
-        row.title = tName;
-        const icon = el('span', 'ow-audio-play', tIdx === 0 ? '||' : '▶');
-        row.append(icon, el('span', 'ow-audio-title', tName), el('span', 'ow-audio-dur', tDur));
-        row.addEventListener('click', () => {
-          const same = activeTrack === tIdx;
-          activeTrack = same ? -1 : tIdx;
-          trackEls.forEach((item, j) => {
-            const on = j === activeTrack;
-            item.row.classList.toggle('is-playing', on);
-            item.icon.textContent = on ? '||' : '▶';
-          });
-        });
-        trackEls.push({ row, icon });
-        audioList.append(row);
-      });
-      audioBody.append(audioList);
-      audioPanel.append(audioHead, audioBody);
-      leftCol.append(audioPanel);
-
-      const giftsPanel = el('div', 'ow-panel');
-      const giftsHead = el('div', 'ow-panel-heading');
-      giftsHead.append(document.createTextNode('Подарки'), el('span', 'ow-panel-heading__meta', '3'));
-      const giftsBody = el('div', 'ow-panel-body');
-      const giftsGrid = el('div', 'ow-gifts-grid');
-      [
-        ['✿', 'Сакура', 'Подарок на Новый год от Shizu'],
-        ['💿', 'shizu.zip', 'Релизная сборка 1.0'],
-        ['❄', '2027', 'С наступающим, странник']
-      ].forEach(([sym, lbl, tip]) => {
-        const g = el('div', 'ow-gift');
-        g.title = tip;
-        g.append(el('span', 'ow-gift__icon', sym), el('span', null, lbl));
-        giftsGrid.append(g);
-      });
-      giftsBody.append(giftsGrid);
-      giftsPanel.append(giftsHead, giftsBody);
-      leftCol.append(giftsPanel);
-
-      const membersCol = el('div', 'ow-members-col');
-      const friendsPanel = el('div', 'ow-panel');
-      const friendsHead = el('div', 'ow-panel-heading');
-      friendsHead.append(document.createTextNode('Участники'), el('span', 'ow-panel-heading__meta', String(members.length)));
-      const friendsBody = el('div', 'ow-panel-body');
-      const friendsGrid = el('div', 'ow-friends-grid');
-
-      members.forEach(m => {
-        const mKey = m.discordId || m.name;
-        const mName = getMemberDisplayName(m);
-        const mAva = getMemberAvatar(m);
-        const btn = el('button', mKey === key ? 'ow-friend is-current' : 'ow-friend');
-        btn.type = 'button';
-        btn.title = mName;
-
-        const avaBox = el('div', 'ow-friend__ava');
-        if (mAva) {
-          const img = document.createElement('img');
-          img.src = mAva;
-          img.alt = '';
-          img.loading = 'lazy';
-          img.onerror = () => {
-            avaBox.innerHTML = '';
-            avaBox.textContent = initials(mName);
-          };
-          avaBox.append(img);
-        } else {
-          avaBox.textContent = initials(mName);
-        }
-
-        btn.append(avaBox, el('span', 'ow-friend__name', mName));
-        btn.addEventListener('click', () => {
-          openProfile(mKey);
-          if (window.innerWidth <= 760) window.scrollTo({ top: 0, behavior: 'smooth' });
-        });
-        friendsGrid.append(btn);
-      });
-
-      friendsBody.append(friendsGrid);
-      friendsPanel.append(friendsHead, friendsBody);
-      membersCol.append(friendsPanel);
-
-      const groupsPanel = el('div', 'ow-panel');
-      const groupsHead = el('div', 'ow-panel-heading');
-      groupsHead.append(document.createTextNode('Сообщества'), el('span', 'ow-panel-heading__meta', '3'));
-      const groupsBody = el('div', 'ow-panel-body');
-      const groupsList = el('div', 'ow-groups-list');
-      [
-        ['MA', 'MavAlliance', 'Друзья и общие вечера', 'https://cdn.discordapp.com/icons/833747114126999637/e19e7994590a1295d1138fd92a717ed9.webp?size=1024', true],
-        ['DB', 'Движники DBD', 'Ночные катки и шутки', 'https://cdn.discordapp.com/icons/1347944337790603318/415afdd4f0fd0443245a05394e18e573.webp?size=1024', true],
-        ['SH', 'Shizu — Новелла', 'Официальный релиз v1.0', 'assets/brand/shizu-icon.svg', false]
-      ].forEach(([abbr, gName, gSub, iconSrc, isCover]) => {
-        const row = el('div', 'ow-group-row');
-        const ava = el('div', 'ow-group-ava');
-        if (iconSrc) {
-          const img = el('img', isCover ? 'ow-group-ava__cover' : 'ow-group-ava__icon');
-          img.src = iconSrc;
-          img.alt = gName;
-          img.loading = 'lazy';
-          img.onerror = () => {
-            ava.innerHTML = '';
-            ava.textContent = abbr;
-          };
-          ava.append(img);
-        } else {
-          ava.textContent = abbr;
-        }
-        const meta = el('div');
-        meta.append(el('div', 'ow-group-name', gName), el('div', 'ow-group-sub', gSub));
-        row.append(ava, meta);
-        groupsList.append(row);
-      });
-      groupsBody.append(groupsList);
-      groupsPanel.append(groupsHead, groupsBody);
-      membersCol.append(groupsPanel);
-
-      const relPanel = el('div', 'ow-panel');
-      const relHead = el('div', 'ow-panel-heading');
-      relHead.append(document.createTextNode('Архив релиза'), el('span', 'ow-panel-heading__meta', 'OK'));
-      const relBody = el('div', 'ow-panel-body');
-      const relTable = el('table', 'ow-info-table');
-      [
-        ['Файл:', 'shizu.zip'],
-        ['Размер:', '140 МБ'],
-        ['Система:', 'Windows x64'],
-        ['Движок:', 'Ren\'Py 8.5.3']
-      ].forEach(([k, v]) => {
-        const tr = document.createElement('tr');
-        tr.append(el('td', null, k), el('td', null, v));
-        relTable.append(tr);
-      });
-      relBody.append(relTable);
-      relPanel.append(relHead, relBody);
-      membersCol.append(relPanel);
-
-      const rightCol = el('div');
-
-      const infoPanel = el('section', 'ow-panel');
-      const infoHead = el('div', 'ow-panel-heading');
-      infoHead.append(document.createTextNode('Анкета'), el('span', 'ow-panel-heading__meta', retroId));
-      const infoBody = el('div', 'ow-panel-body');
-
-      const pHead = el('div', 'ow-profile-header');
-      const titleEl = el('h1', 'ow-profile-title', displayName);
-      if (username) titleEl.append(el('span', 'ow-profile-handle', username));
-      pHead.append(titleEl, el('span', 'ow-profile-id', member.server || 'shizu'));
-      infoBody.append(pHead);
-
-      const statusText = isOwner ? PROFILE_CONFIG.ownerStatus : (member.role || 'Участник Shizu');
-      infoBody.append(el('div', 'ow-status-bar', statusText));
-
-      const rows = isOwner
-        ? [
-            ['Проект:', 'Shizu (визуальная новелла)'],
-            ['Сообщества:', 'MavAlliance · Движники DBD'],
-            ['О себе:', member.desc || ''],
-            ['Сборка:', 'shizu.zip (Windows, 140 МБ)']
-          ]
-        : [
-            ['Сообщество:', member.server || '—'],
-            ['Роль:', member.role || 'Участник'],
-            ['Теги:', Array.isArray(member.tags) && member.tags.length ? member.tags.join(' · ') : '—'],
-            ['О себе:', member.desc || '—']
-          ];
-
-      const table = el('table', 'ow-info-table');
-      rows.filter(r => r[1]).forEach(([k, v]) => {
-        const tr = document.createElement('tr');
-        tr.append(el('td', null, k), el('td', null, v));
-        table.append(tr);
-      });
-      infoBody.append(table);
-
-      const extraWrap = el('div', 'ow-extra-info');
-      extraWrap.hidden = true;
-      const extraNote = el(
-        'div',
-        'ow-extra-note',
-        [
-          'Сейчас ты попал на праздничную ретро-версию сайта. Как ты мог заметить, ровно в 12 часов 5 минут он вдруг преобразился и заиграл красивой анимацией. Так и задумано: это мой маленький подарок тебе.',
-          '',
-          'Не знаю, что меня вдохновило. Просто решил, что будет здорово оформить всё в старом добром ретро-стиле, ведь он всегда был крутым и всегда будет крутым, сколько бы миллионов новых дизайнов ни вышло.',
-          '',
-          'Так что располагайся и лови настроение. Пусть в новом году у тебя будет больше приятных сюрпризов, тёплых моментов и поводов улыбаться. С праздником! 🎄'
-        ].join('\n')
+      const infoCol = el('div', 'ow-profile-info');
+      const pHead = el('div', 'ow-profile-head');
+      pHead.append(
+        el('h1', 'ow-profile-name', displayName),
+        el('span', 'ow-online-label', isOwner ? 'Онлайн' : 'Был(а) 1 янв')
       );
-      extraWrap.append(extraNote);
+      const pSub = el('div', 'ow-profile-sub');
+      pSub.append(el('span', null, username || '@shizu'), el('span', null, '📅 1 января 2027'));
 
-      const moreBtn = el('button', 'ow-more-btn', 'Показать подробную информацию');
-      moreBtn.type = 'button';
-      moreBtn.addEventListener('click', () => {
-        extraWrap.hidden = !extraWrap.hidden;
-        moreBtn.textContent = extraWrap.hidden ? 'Показать подробную информацию' : 'Скрыть подробную информацию';
-      });
-      infoBody.append(moreBtn, extraWrap);
+      const quote = el('div', 'ow-profile-quote', isOwner ? PROFILE_CONFIG.ownerStatus : (member.role || 'Участник Shizu'));
 
-      const counters = el('div', 'ow-counters');
+      const infoTable = el('div', 'ow-info-table');
       [
-        [String(members.length), 'участников'],
-        [String(commits.length || PROFILE_CONFIG.fallbackCommits.length), 'коммитов'],
-        ['3', 'аудио'],
-        ['3', 'подарка']
-      ].forEach(([num, lbl]) => {
-        const cell = el('div', 'ow-counter-cell');
-        cell.append(el('span', 'ow-counter-cell__num', num), el('span', 'ow-counter-cell__lbl', lbl));
-        counters.append(cell);
+        ['Сообщество:', member.server || 'MavAlliance'],
+        ['Роль:', member.role || 'Участник'],
+        ['О себе:', member.desc || 'Участник визуальной новеллы Shizu.']
+      ].forEach(([k, v]) => {
+        const r = el('div', 'ow-info-row');
+        r.append(el('span', 'ow-info-k', k), el('span', 'ow-info-v', v));
+        infoTable.append(r);
       });
 
-      infoPanel.append(infoHead, infoBody, counters);
-      rightCol.append(infoPanel);
+      infoCol.append(pHead, pSub, quote, infoTable);
+      topGrid.append(portraitCol, infoCol);
 
+      const statsStrip = el('div', 'ow-stats-strip');
+      [
+        ['Участники', String(members.length)],
+        ['Коммиты', String(commits.length)],
+        ['Релиз', 'v1.0'],
+        ['Узел', '2008']
+      ].forEach(([k, v]) => {
+        const s = el('span');
+        s.append(document.createTextNode(k), el('b', null, v));
+        statsStrip.append(s);
+      });
+
+      profilePanel.append(topGrid, statsStrip);
+      centerCol.append(profilePanel);
+
+      /* Wall ("Записи") Panel */
       const wallPanel = el('section', 'ow-panel');
       const wallHead = el('div', 'ow-panel-heading');
-      const wallTitle = el('span', null, 'Стена');
-      const wallRight = el('div', 'ow-feed-tabs');
-      const wallCount = el('span', 'ow-panel-heading__meta', '0');
+      const localList = localPostsByProfile.get(key) || [];
+      const totalPosts = localList.length + (isOwner ? 1 + commits.length : 1);
 
-      let activeFilter = 'all';
-      const wallList = el('div');
+      const writeBtn = el('button', 'ow-btn', 'Написать запись');
+      writeBtn.type = 'button';
+      const wHeadL = el('span');
+      wHeadL.append(document.createTextNode('Записи '), el('span', 'ow-panel-heading__meta', String(totalPosts)));
+      wallHead.append(wHeadL, el('span', 'ow-panel-heading__meta', 'Сначала новые'), writeBtn);
 
-      function updateWallCount() {
-        const visible = [...wallList.children].filter(n => !n.hidden).length;
-        wallCount.textContent = `${visible} записей`;
-      }
-
-      if (isOwner) {
-        const tabBtns = [];
-        [['all', 'Все'], ['commit', 'Коммиты']].forEach(([fKey, label], i) => {
-          const b = el('button', i === 0 ? 'ow-feed-tab is-active' : 'ow-feed-tab', label);
-          b.type = 'button';
-          b.addEventListener('click', () => {
-            activeFilter = fKey;
-            tabBtns.forEach(t => t.classList.remove('is-active'));
-            b.classList.add('is-active');
-            [...wallList.children].forEach(node => {
-              node.hidden = !(fKey === 'all' || node.dataset.kind === fKey);
-            });
-            updateWallCount();
-          });
-          tabBtns.push(b);
-          wallRight.append(b);
-        });
-      }
-      wallRight.append(wallCount);
-      wallHead.append(wallTitle, wallRight);
-
-      const form = el('form', 'ow-wall-form');
-      const textarea = el('textarea', 'ow-textarea');
-      textarea.placeholder = `Написать на стене у ${displayName}...`;
-      textarea.maxLength = 400;
-      const formRow = el('div', 'ow-wall-form__row');
-      const hint = el('span', 'ow-wall-hint', isOwner ? 'Коммиты подтягиваются из GitHub' : 'Запись сохранится в текущей сессии');
-      const submitBtn = el('button', 'ow-btn ow-btn--primary', 'Отправить');
+      const composer = el('form', 'ow-composer');
+      composer.hidden = true;
+      const ta = document.createElement('textarea');
+      ta.placeholder = 'Написать на стене...';
+      const compFoot = el('div', 'ow-composer__foot');
+      const cancelBtn = el('button', 'ow-btn', 'Отмена');
+      cancelBtn.type = 'button';
+      const submitBtn = el('button', 'ow-btn ow-btn--primary', 'Опубликовать');
       submitBtn.type = 'submit';
-      formRow.append(hint, submitBtn);
-      form.append(textarea, formRow);
+      compFoot.append(cancelBtn, submitBtn);
+      composer.append(ta, compFoot);
 
-      const ownerMember = members.find(isOwnerMember) || defaultOwner;
-      const ownerAva = getMemberAvatar(ownerMember);
+      writeBtn.addEventListener('click', () => {
+        composer.hidden = !composer.hidden;
+        if (!composer.hidden) ta.focus();
+      });
+      cancelBtn.addEventListener('click', () => { composer.hidden = true; });
+      composer.addEventListener('submit', e => {
+        e.preventDefault();
+        const val = ta.value.trim();
+        if (!val) return;
+        const arr = localPostsByProfile.get(key) || [];
+        arr.unshift({ author: 'Гость', handle: '@wanderer', date: 'только что', text: val });
+        localPostsByProfile.set(key, arr);
+        renderProfile();
+      });
 
-      const pinnedEl = buildPostElement(
-        isOwner
-          ? { ...PROFILE_CONFIG.pinnedPost, avatarUrl: ownerAva, pinned: true, online: true, kind: 'post' }
-          : {
-              author: PROFILE_CONFIG.ownerName,
-              avatarUrl: ownerAva,
-              tag: 'заметка',
-              date: '1 янв 2027 в 00:05',
-              text: member.desc || 'Участник визуальной новеллы Shizu.',
-              likes: 1,
-              pinned: true,
-              online: true,
-              kind: 'post'
-            }
-      );
-      wallList.append(pinnedEl);
-
-      (localPostsByProfile.get(key) || []).forEach(item => {
-        wallList.append(buildPostElement(item));
+      const postsWrap = el('div', 'ow-posts');
+      localList.forEach(lp => {
+        postsWrap.append(buildLostikPost({
+          author: lp.author,
+          handle: lp.handle,
+          date: lp.date,
+          text: lp.text,
+          likes: 1,
+          views: 1
+        }));
       });
 
       if (isOwner) {
-        commits.forEach(c => {
-          const node = buildPostElement({
-            author: c.author,
-            tag: `commit ${c.sha}`,
+        postsWrap.append(buildLostikPost({
+          author: PROFILE_CONFIG.ownerName,
+          handle: '@soldaze · закреплено',
+          avatarUrl,
+          date: PROFILE_CONFIG.pinnedPost.date,
+          text: PROFILE_CONFIG.pinnedPost.text,
+          likes: PROFILE_CONFIG.pinnedPost.likes,
+          views: 42,
+          pinned: true
+        }));
+        commits.forEach((c, i) => {
+          postsWrap.append(buildLostikPost({
+            author: c.author || PROFILE_CONFIG.ownerName,
+            handle: `#${c.sha}`,
             date: c.date,
             commitMsg: c.message,
             commitUrl: c.url,
-            likes: 0,
-            kind: 'commit',
+            likes: Math.max(1, 5 - i),
+            views: 12 + i * 3,
             isBot: true
-          });
-          if (activeFilter !== 'all' && activeFilter !== 'commit') node.hidden = true;
-          wallList.append(node);
+          }));
+        });
+      } else {
+        postsWrap.append(buildLostikPost({
+          author: displayName,
+          handle: username,
+          avatarUrl,
+          date: '1 янв 2027 в 00:05',
+          text: member.desc || 'Участник визуальной новеллы Shizu.',
+          likes: 3,
+          views: 18,
+          pinned: true
+        }));
+      }
+
+      wallPanel.append(wallHead, composer, postsWrap);
+      centerCol.append(wallPanel);
+    }
+
+    function renderFeed() {
+      document.title = 'Лента — shizu*';
+      centerCol.innerHTML = '';
+
+      const panel = el('section', 'ow-panel');
+      const head = el('div', 'ow-panel-heading');
+      const writeBtn = el('button', 'ow-btn', 'Написать запись');
+      writeBtn.type = 'button';
+      head.append(document.createTextNode('Лента'), writeBtn);
+
+      const tabsBar = el('div', 'ow-tabs-bar');
+      const tabs = el('div', 'ow-tabs');
+      [['all', 'Лента'], ['commits', 'Коммиты'], ['members', 'Участники']].forEach(([id, lbl]) => {
+        const b = el('button', feedTab === id ? 'ow-tab is-active' : 'ow-tab', lbl);
+        b.type = 'button';
+        b.addEventListener('click', () => {
+          feedTab = id;
+          renderFeed();
+        });
+        tabs.append(b);
+      });
+      tabsBar.append(tabs);
+
+      const postsWrap = el('div', 'ow-posts');
+      if (feedTab === 'all' || feedTab === 'members') {
+        postsWrap.append(buildLostikPost({
+          author: PROFILE_CONFIG.ownerName,
+          handle: '@soldaze',
+          avatarUrl: PROFILE_CONFIG.ownerAvatar,
+          date: '1 янв 2027, 00:05',
+          text: PROFILE_CONFIG.pinnedPost.text,
+          likes: 8,
+          views: 64,
+          pinned: true
+        }));
+      }
+      if (feedTab === 'all' || feedTab === 'commits') {
+        commits.forEach((c, i) => {
+          postsWrap.append(buildLostikPost({
+            author: c.author || PROFILE_CONFIG.ownerName,
+            handle: `#${c.sha}`,
+            date: c.date,
+            commitMsg: c.message,
+            commitUrl: c.url,
+            likes: 4 + i,
+            views: 15 + i * 4,
+            isBot: true
+          }));
+        });
+      }
+      if (feedTab === 'members') {
+        members.slice(0, 6).forEach((m, i) => {
+          postsWrap.append(buildLostikPost({
+            author: getMemberDisplayName(m),
+            handle: getMemberUsername(m) || m.server,
+            avatarUrl: getMemberAvatar(m),
+            date: '1 янв 2027, 00:05',
+            text: m.desc || 'Участник Shizu.',
+            likes: 2 + i,
+            views: 9 + i * 2
+          }));
         });
       }
 
-      form.addEventListener('submit', e => {
-        e.preventDefault();
-        const val = textarea.value.trim();
-        if (!val) return;
-        const entry = {
-          author: 'Странник',
-          tag: 'локально',
-          date: formatRuDate(new Date().toISOString()),
-          text: val,
-          likes: 0,
-          kind: 'post',
-          isBot: true
-        };
-        const arr = localPostsByProfile.get(key) || [];
-        arr.unshift(entry);
-        localPostsByProfile.set(key, arr);
+      writeBtn.addEventListener('click', () => openProfile(PROFILE_CONFIG.ownerDiscordId));
+      const feedLbl = el('div', 'ow-feed-label', 'Последние записи');
+      panel.append(head, tabsBar, feedLbl, postsWrap);
+      centerCol.append(panel);
+    }
 
-        const node = buildPostElement(entry);
-        if (activeFilter !== 'all') node.hidden = true;
-        pinnedEl.after(node);
-        textarea.value = '';
-        hint.textContent = 'Запись добавлена на стену (только в этой вкладке)';
-        updateWallCount();
+    function renderDirectory() {
+      document.title = 'Участники — shizu*';
+      centerCol.innerHTML = '';
+
+      const panel = el('section', 'ow-panel');
+      const head = el('div', 'ow-panel-heading');
+      head.append(document.createTextNode('Участники'), el('span', 'ow-panel-heading__meta', `${members.length} чел.`));
+      const list = el('div');
+
+      members.forEach(m => {
+        const key = m.discordId || m.name;
+        const name = getMemberDisplayName(m);
+        const user = getMemberUsername(m);
+        const avaUrl = getMemberAvatar(m);
+
+        const row = el('div', 'ow-dir-row');
+        if (avaUrl) {
+          const img = el('img', 'ow-dir-ava');
+          img.src = avaUrl;
+          img.alt = name;
+          img.loading = 'lazy';
+          img.onerror = () => img.replaceWith(el('div', 'ow-dir-ava', initials(name)));
+          row.append(img);
+        } else {
+          row.append(el('div', 'ow-dir-ava', initials(name)));
+        }
+
+        const info = el('div');
+        const nameBtn = el('button', 'ow-dir-name', name);
+        nameBtn.type = 'button';
+        nameBtn.addEventListener('click', () => openProfile(key));
+        info.append(nameBtn);
+        const sub = [user, m.server, m.role].filter(Boolean).join(' · ');
+        if (sub) info.append(el('div', 'ow-dir-sub', sub));
+
+        const openBtn = el('button', 'ow-btn', 'Профиль');
+        openBtn.type = 'button';
+        openBtn.addEventListener('click', () => openProfile(key));
+
+        row.append(info, openBtn);
+        list.append(row);
       });
 
-      wallPanel.append(wallHead, form, wallList);
-      rightCol.append(wallPanel);
-
-      grid.append(leftCol, rightCol, membersCol);
-      mainArea.append(grid);
-      updateWallCount();
+      panel.append(head, list);
+      centerCol.append(panel);
     }
 
     function openProfile(key) {
@@ -1069,23 +1350,22 @@
       renderProfile();
     }
 
+    function openFeed() {
+      currentView = 'feed';
+      syncNavState();
+      renderFeed();
+    }
+
     function openDirectory() {
       currentView = 'members';
       syncNavState();
       renderDirectory();
     }
 
-    syncNavState();
-    renderProfile();
+    openProfile(PROFILE_CONFIG.ownerDiscordId);
 
     fetchMembers().then(loaded => {
       if (!loaded.length) return;
-
-      const ownerIdx = loaded.findIndex(isOwnerMember);
-      if (ownerIdx > 0) {
-        const [ownerItem] = loaded.splice(ownerIdx, 1);
-        loaded.unshift(ownerItem);
-      }
       members = loaded;
       const owner = members.find(isOwnerMember);
       if (owner && currentKey === PROFILE_CONFIG.ownerDiscordId) {
@@ -1093,14 +1373,15 @@
       }
       syncNavState();
       if (currentView === 'members') renderDirectory();
+      else if (currentView === 'feed') renderFeed();
       else renderProfile();
     });
 
     fetchCommits().then(loaded => {
+      if (!loaded.length) return;
       commits = loaded;
-      if (currentView === 'profile' && isOwnerMember(members.find(m => (m.discordId || m.name) === currentKey) || defaultOwner)) {
-        renderProfile();
-      }
+      if (currentView === 'feed') renderFeed();
+      else if (currentView === 'profile') renderProfile();
     });
   }
 
@@ -1383,7 +1664,6 @@
     if (oldRoot) oldRoot.remove();
     const prevM3e = document.getElementById('m3e-root');
     if (prevM3e) prevM3e.remove();
-
     const prevBg = document.getElementById('m3e-bg');
     if (prevBg) prevBg.remove();
 
@@ -1391,532 +1671,1727 @@
     docEl.classList.remove('ny-breaking', 'ny-breaking--phase2', 'ny-oldweb', 'ny-m3e-animate');
     delete docEl.dataset.owTheme;
     docEl.classList.add('ny-m3e');
-    document.title = 'Shizu — с Новым годом!';
+    document.title = '✧ shizu.vn ✧';
     window.scrollTo(0, 0);
 
-    const bg = el('div', 'm3e-bg');
-    bg.id = 'm3e-bg';
-    bg.setAttribute('aria-hidden', 'true');
-    const bgShapes = el('div', 'm3e-bg__shapes');
-    bgShapes.append(
-      buildExpressiveShapeSvg('cookie', 'm3e-bg__shape m3e-bg__shape--1'),
-      buildExpressiveShapeSvg('clover', 'm3e-bg__shape m3e-bg__shape--2'),
-      buildExpressiveShapeSvg('burst', 'm3e-bg__shape m3e-bg__shape--3'),
-      buildExpressiveShapeSvg('cookie', 'm3e-bg__shape m3e-bg__shape--4'),
-      buildExpressiveShapeSvg('clover', 'm3e-bg__shape m3e-bg__shape--5'),
-      el('div', 'm3e-bg__shape m3e-bg__shape--6')
-    );
-    bg.append(bgShapes);
-    document.body.append(bg);
+    (function applyM3eFavicon(src) {
+      function setHref(href, type) {
+        document.querySelectorAll('link[rel*="icon"]').forEach(n => n.remove());
+        const link = document.createElement('link');
+        link.rel = 'icon';
+        if (type) link.type = type;
+        link.href = href;
+        document.head.append(link);
+        const apple = document.createElement('link');
+        apple.rel = 'apple-touch-icon';
+        apple.href = href;
+        document.head.append(apple);
+      }
+      const img = new Image();
+      img.onload = () => {
+        try {
+          const size = 128;
+          const c = document.createElement('canvas');
+          c.width = size;
+          c.height = size;
+          const ctx = c.getContext('2d');
+          ctx.beginPath();
+          ctx.arc(size / 2, size / 2, size / 2, 0, Math.PI * 2);
+          ctx.closePath();
+          ctx.clip();
+          ctx.drawImage(img, 0, 0, size, size);
+          setHref(c.toDataURL('image/png'), 'image/png');
+        } catch {
+          setHref(src, 'image/jpeg');
+        }
+      };
+      img.onerror = () => setHref(src, 'image/jpeg');
+      img.src = src;
+    })(PROFILE_CONFIG.ownerAvatar);
 
-    let step = 40;
-    function anim(node, kind = 'm3e-anim', increment = 75) {
-      if (!node) return node;
-      node.classList.add(kind);
-      node.style.setProperty('--m3e-d', `${step}ms`);
-      step += increment;
+    let lang = 'ru';
+    const DICT = {
+      ru: {
+        sub: 'Визуальная новелла про друзей из MavAlliance и Движников DBD, чья обычная встреча в общем чате оборачивается загадкой.',
+        lyricsBtn: 'Текст',
+        playlistMore: 'Весь плейлист',
+        dlPrimary: 'Скачать shizu.zip',
+        ghBtn: 'GitHub @Soldaze',
+        aboutTitle: 'О релизе',
+        teamTitle: 'Участники игры',
+        filterAll: 'Все',
+        ghTitle: 'GitHub',
+        ghSub: 'коммитов и релизных правок',
+        ghReleaseLbl: 'Последний релиз',
+        ghReleaseDate: '1 января 2027',
+        linksTitle: 'Где нас найти',
+        devTitle: 'Разработчик',
+        devOnline: 'в сети · создатель Shizu',
+        devNowK: 'Цитата',
+        visitTitle: 'С Новым годом!',
+        visitSub: 'с наступившим, странник',
+        visitTileK: 'Твои клики',
+        petBtn: 'Погладить',
+        giftTitle: 'Sakura Flower',
+        giftNum: 'Коллекционный #70276',
+        giftCta: 'Открыть в Telegram',
+        toastPet: 'Сакура довольна ✿'
+      },
+      en: {
+        sub: 'A visual novel about friends from MavAlliance & DBD crew whose casual evening in group chat turns into a mystery.',
+        lyricsBtn: 'Lyrics',
+        playlistMore: 'Full playlist',
+        dlPrimary: 'Download shizu.zip',
+        ghBtn: 'GitHub @Soldaze',
+        aboutTitle: 'About release',
+        teamTitle: 'Cast & Friends',
+        filterAll: 'All',
+        ghTitle: 'GitHub',
+        ghSub: 'commits & release polish',
+        ghReleaseLbl: 'Latest release',
+        ghReleaseDate: 'Jan 1, 2027',
+        linksTitle: 'Find us',
+        devTitle: 'Developer',
+        devOnline: 'online · creator of Shizu',
+        devNowK: 'Quote',
+        visitTitle: 'Happy New Year!',
+        visitSub: 'welcome to 2027, wanderer',
+        visitTileK: 'Your pets',
+        petBtn: 'Pet sakura',
+        giftTitle: 'Sakura Flower',
+        giftNum: 'Collectible #70276',
+        giftCta: 'Open in Telegram',
+        toastPet: 'Sakura is happy ✿'
+      }
+    };
+
+    const i18nNodes = [];
+    function tEl(tag, cls, key) {
+      const node = el(tag, cls, DICT[lang][key] || '');
+      i18nNodes.push({ node, key });
       return node;
     }
 
-    function populateSpringChars(elTarget, text, startMs, perCharMs = 55) {
-      elTarget.textContent = '';
-      [...text].forEach((ch, idx) => {
-        const mask = el('span', 'm3e-char-mask');
-        const span = el('span', 'm3e-char', ch === ' ' ? '\u00A0' : ch);
-        span.style.setProperty('--m3e-d', `${startMs + idx * perCharMs}ms`);
-        mask.append(span);
-        elTarget.append(mask);
-      });
+    let revealDelay = 30;
+    function rev(node, inc = 55) {
+      node.classList.add('mw-reveal');
+      node.style.setProperty('--mw-d', `${revealDelay}ms`);
+      revealDelay += inc;
+      return node;
     }
 
-    function populateSpringWords(elTarget, text, startMs, perWordMs = 34) {
-      elTarget.textContent = '';
-      const lines = text.split('\n');
-      let wordIdx = 0;
-      lines.forEach((line, lIdx) => {
-        const words = line.split(' ').filter(Boolean);
-        words.forEach((w, wIdx) => {
-          const mask = el('span', 'm3e-word-mask');
-          const span = el('span', 'm3e-word', w);
-          span.style.setProperty('--m3e-d', `${startMs + wordIdx * perWordMs}ms`);
-          mask.append(span);
-          elTarget.append(mask);
-          if (wIdx < words.length - 1) elTarget.append(document.createTextNode(' '));
-          wordIdx++;
-        });
-        if (lIdx < lines.length - 1) elTarget.append(document.createElement('br'));
-      });
+    function iconSvg(pathD, size = 18) {
+      const ns = 'http://www.w3.org/2000/svg';
+      const svg = document.createElementNS(ns, 'svg');
+      svg.setAttribute('width', String(size));
+      svg.setAttribute('height', String(size));
+      svg.setAttribute('viewBox', '0 0 24 24');
+      svg.setAttribute('fill', 'none');
+      svg.setAttribute('stroke', 'currentColor');
+      svg.setAttribute('stroke-width', '2');
+      svg.setAttribute('stroke-linecap', 'round');
+      svg.setAttribute('stroke-linejoin', 'round');
+      svg.setAttribute('aria-hidden', 'true');
+      const p = document.createElementNS(ns, 'path');
+      p.setAttribute('d', pathD);
+      svg.append(p);
+      return svg;
     }
 
-    const root = el('div', 'm3e-root');
+    const root = el('div', 'mw');
     root.id = 'm3e-root';
-    const shell = el('div', 'm3e-shell');
 
-    const snackbar = el('div', 'm3e-snackbar');
-    snackbar.setAttribute('role', 'status');
-    let snackTimer = null;
-    function showSnack(msg) {
-      snackbar.textContent = msg;
-      snackbar.classList.add('is-visible');
-      clearTimeout(snackTimer);
-      snackTimer = setTimeout(() => snackbar.classList.remove('is-visible'), 2200);
+    const aura = el('div', 'mw-aura');
+    aura.setAttribute('aria-hidden', 'true');
+    root.append(aura);
+
+    /* Toast */
+    const toastEl = el('div', 'mw-toast');
+    toastEl.setAttribute('role', 'status');
+    let toastTimer = null;
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add('is-visible');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.remove('is-visible'), 2200);
     }
 
-    const appbar = anim(el('header', 'm3e-appbar'), 'm3e-anim--bar', 90);
-    const brand = el('a', 'm3e-brand');
-    brand.href = '#m3e-top';
-    const brandImg = el('img');
-    brandImg.src = 'assets/brand/shizu-icon.svg';
-    brandImg.alt = '';
-    brand.append(brandImg, document.createTextNode('Shizu'));
+    /* ============================================================
+       1. STICKY HEADER (.mw-top)
+       ============================================================ */
+    const topBar = el('header', 'mw-top');
+    const logo = el('a', 'mw-logo');
+    logo.href = '#mw-top';
+    const logoImg = el('img');
+    logoImg.src = PROFILE_CONFIG.ownerAvatar;
+    logoImg.alt = PROFILE_CONFIG.ownerName;
+    const logoTld = el('span', 'mw-logo-tld', '.vn');
+    logo.append(logoImg, document.createTextNode('shizu'), logoTld);
 
-    const nav = el('nav', 'm3e-nav');
-    nav.setAttribute('aria-label', 'Навигация');
-    const navLinks = [];
-    [
-      ['#m3e-top', 'Обзор'],
-      ['#m3e-dev', 'Автор'],
-      ['#m3e-team', 'Участники'],
-      ['#m3e-download', 'Скачать']
-    ].forEach(([href, label], idx) => {
-      const a = el('a', idx === 0 ? 'm3e-nav__link is-active' : 'm3e-nav__link', label);
-      a.href = href;
-      a.addEventListener('click', () => {
-        navLinks.forEach(n => n.classList.remove('is-active'));
-        a.classList.add('is-active');
+    const topRight = el('div', 'mw-top-right');
+    const topClockChip = el('div', 'mw-chip mw-chip-time');
+    const topClockWrap = el('span', 'mw-chip-clock');
+    const topHH = el('span', null, '00');
+    const topColon = el('span', 'mw-chip-colon', ':');
+    const topMM = el('span', null, '00');
+    topClockWrap.append(topHH, topColon, topMM);
+    const topTz = el('span', 'mw-chip-dim', 'МСК');
+    const topPing = el('span', 'mw-chip-dim', '· — мс');
+    topClockChip.append(topClockWrap, topTz, topPing);
+
+    const langSwitch = el('div', 'mw-lang');
+    langSwitch.dataset.lang = 'ru';
+    const langThumb = el('span', 'mw-lang-thumb');
+    const btnRu = el('button', 'is-active', 'RU');
+    btnRu.type = 'button';
+    const btnEn = el('button', null, 'EN');
+    btnEn.type = 'button';
+    langSwitch.append(langThumb, btnRu, btnEn);
+
+    function setLang(next) {
+      if (next === lang) return;
+      const apply = () => {
+        lang = next;
+        langSwitch.dataset.lang = next;
+        btnRu.classList.toggle('is-active', next === 'ru');
+        btnEn.classList.toggle('is-active', next === 'en');
+        i18nNodes.forEach(({ node, key }) => {
+          if (DICT[lang][key] != null) node.textContent = DICT[lang][key];
+        });
+        updateClock();
+        renderPing();
+      };
+      if (document.startViewTransition) {
+        document.startViewTransition(apply);
+      } else {
+        apply();
+      }
+    }
+    btnRu.addEventListener('click', () => setLang('ru'));
+    btnEn.addEventListener('click', () => setLang('en'));
+
+    topRight.append(topClockChip, langSwitch);
+    topBar.append(logo, topRight);
+    root.append(topBar);
+
+    const shell = el('div', 'mw-shell');
+    shell.id = 'mw-top';
+
+    /* ============================================================
+       2. HERO SECTION (.mw-hero)
+       ============================================================ */
+    const hero = el('section', 'mw-hero');
+    const heroText = el('div', 'mw-hero-text');
+
+    const h1 = rev(el('h1', 'mw-name'), 60);
+    h1.setAttribute('aria-label', 'shizu');
+    const heroWord = 'shizu';
+    [...heroWord].forEach(ch => {
+      const sp = el('span', 'mw-letter', ch === ' ' ? '\u00A0' : ch);
+      sp.setAttribute('aria-hidden', 'true');
+      h1.append(sp);
+    });
+    const dotSpan = el('span', 'mw-name-dot', '.');
+    dotSpan.setAttribute('aria-hidden', 'true');
+    h1.append(dotSpan);
+
+    const giftBtn = el('button', 'mw-gift');
+    giftBtn.type = 'button';
+    giftBtn.setAttribute('aria-label', 'Sakura Flower #70276');
+    const giftLottieBox = el('span', 'mw-gift-anim');
+    giftBtn.append(giftLottieBox);
+    h1.append(giftBtn);
+
+    /* Exact metawka.xyz Liquid Glass Lens (SVG feDisplacementMap + capsule SDF + squash/stretch physics) */
+    const svgNs = 'http://www.w3.org/2000/svg';
+    const filterId = 'shizu-lens-filter';
+    const lens = el('span', 'mw-lens');
+    lens.setAttribute('aria-hidden', 'true');
+
+    const lensSvg = document.createElementNS(svgNs, 'svg');
+    lensSvg.setAttribute('width', '0');
+    lensSvg.setAttribute('height', '0');
+    const lensFilter = document.createElementNS(svgNs, 'filter');
+    lensFilter.setAttribute('id', filterId);
+    lensFilter.setAttribute('filterUnits', 'userSpaceOnUse');
+    lensFilter.setAttribute('color-interpolation-filters', 'sRGB');
+    const feImg = document.createElementNS(svgNs, 'feImage');
+    feImg.setAttribute('preserveAspectRatio', 'none');
+    feImg.setAttribute('result', 'map');
+    const feDisp = document.createElementNS(svgNs, 'feDisplacementMap');
+    feDisp.setAttribute('in', 'SourceGraphic');
+    feDisp.setAttribute('in2', 'map');
+    feDisp.setAttribute('scale', '0');
+    feDisp.setAttribute('xChannelSelector', 'R');
+    feDisp.setAttribute('yChannelSelector', 'G');
+    lensFilter.append(feImg, feDisp);
+    lensSvg.append(lensFilter);
+
+    const lensGlass = el('span', 'mw-lens-glass');
+    const lensView = el('span', 'mw-lens-view');
+    lensView.style.inset = '-44px';
+    lensView.style.filter = `url(#${filterId})`;
+    const lensCopy = el('span', 'mw-lens-copy');
+    [...heroWord].forEach(ch => {
+      lensCopy.append(el('span', 'mw-letter', ch === ' ' ? '\u00A0' : ch));
+    });
+    lensCopy.append(el('span', 'mw-name-dot', '.'));
+    lensView.append(lensCopy);
+    lensGlass.append(lensView);
+    lens.append(lensSvg, lensGlass);
+    h1.append(lens);
+
+    function buildCapsuleMap(w, h) {
+      const a = h / 2;
+      const s = 0.34 * h;
+      const c = document.createElement('canvas');
+      c.width = w;
+      c.height = h;
+      const ctx = c.getContext('2d');
+      if (!ctx) return '';
+      const img = ctx.createImageData(w, h);
+      for (let y = 0; y < h; y++) {
+        for (let x = 0; x < w; x++) {
+          const dx = x + 0.5 - w / 2;
+          const dy = y + 0.5 - h / 2;
+          const ox = Math.max(Math.abs(dx) - w / 2 + a, 0);
+          const d = Math.hypot(ox, dy);
+          const m = 1 - Math.sqrt(1 - Math.pow(1 - Math.min(1, Math.max(0, (a - d) / s)), 2) * 0.998);
+          const idx = (y * w + x) * 4;
+          img.data[idx] = 127.5 + (d ? (127.5 * Math.sign(dx) * ox * m) / d : 0);
+          img.data[idx + 1] = 127.5 + (d ? (127.5 * dy * m) / d : 0);
+          img.data[idx + 3] = 255;
+        }
+      }
+      ctx.putImageData(img, 0, 0);
+      return c.toDataURL();
+    }
+
+    const lensSize = { w: 0, h: 0 };
+    function updateLensSize(fontSize) {
+      const w = Math.round(1.86 * fontSize);
+      const h = Math.round(1.24 * fontSize);
+      if (lensSize.w === w || w <= 0 || h <= 0) return;
+      lensSize.w = w;
+      lensSize.h = h;
+      lens.style.width = `${w}px`;
+      lens.style.height = `${h}px`;
+      lensFilter.setAttribute('x', '0');
+      lensFilter.setAttribute('y', '0');
+      lensFilter.setAttribute('width', String(w + 88));
+      lensFilter.setAttribute('height', String(h + 88));
+      feImg.setAttribute('x', '44');
+      feImg.setAttribute('y', '44');
+      feImg.setAttribute('width', String(w));
+      feImg.setAttribute('height', String(h));
+      feImg.setAttribute('href', buildCapsuleMap(w, h));
+      feDisp.setAttribute('scale', String(0.62 * fontSize));
+    }
+
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const target = { x: 0, y: 0 };
+      const cur = { x: 0, y: 0 };
+      let rafLens = 0;
+      let lensActive = false;
+
+      const tickLens = () => {
+        const dx = target.x - cur.x;
+        const dy = target.y - cur.y;
+        cur.x += 0.24 * dx;
+        cur.y += 0.24 * dy;
+        const { w, h } = lensSize;
+        const squash = Math.min(0.14, Math.abs(dx) / 420);
+        lens.style.transform = `translate(${cur.x - w / 2}px, ${cur.y - h / 2}px) scale(${1 + squash}, ${1 - 0.7 * squash})`;
+        lensCopy.style.transform = `translate(${44 + w / 2 - 1.32 * cur.x}px, ${44 + h / 2 - 1.32 * cur.y}px) scale(1.32)`;
+        if (lensActive || Math.abs(dx) + Math.abs(dy) > 0.4) {
+          rafLens = requestAnimationFrame(tickLens);
+        } else {
+          rafLens = 0;
+        }
+      };
+
+      const hideLens = () => {
+        lensActive = false;
+        lens.dataset.on = '';
+      };
+
+      const moveLens = e => {
+        if (e.target && e.target.closest && e.target.closest('.mw-gift, .mw-status')) {
+          hideLens();
+          return;
+        }
+        const rect = h1.getBoundingClientRect();
+        const dotEl = [...h1.querySelectorAll(':scope > .mw-name-dot')].pop();
+        const dotRect = dotEl ? dotEl.getBoundingClientRect() : null;
+        if (dotRect && e.clientX > dotRect.right + 24) {
+          hideLens();
+          return;
+        }
+        updateLensSize(parseFloat(getComputedStyle(h1).fontSize));
+        target.x = e.clientX - rect.left;
+        target.y = rect.height / 2 + (e.clientY - rect.top - rect.height / 2) * 0.28;
+        lensCopy.style.width = `${h1.clientWidth}px`;
+        if (!lensActive) {
+          cur.x = target.x;
+          cur.y = target.y;
+          lensActive = true;
+          lens.dataset.on = 'yes';
+        }
+        if (!rafLens) rafLens = requestAnimationFrame(tickLens);
+      };
+
+      h1.addEventListener('pointerdown', moveLens);
+      h1.addEventListener('pointermove', moveLens);
+      ['pointerleave', 'pointerup', 'pointercancel'].forEach(ev => {
+        h1.addEventListener(ev, e => {
+          if (ev !== 'pointerup' || e.pointerType !== 'mouse') hideLens();
+        });
       });
-      navLinks.push(a);
-      nav.append(a);
-    });
 
-    const rightBar = el('div', 'm3e-appbar__right');
-    const seedsWrap = el('div', 'm3e-seeds');
-    seedsWrap.setAttribute('aria-label', 'Dynamic Color палитра');
-    const seedButtons = [];
-    [
-      ['lavender', '#D0BCFF', 'Lavender'],
-      ['sakura', '#FFB0CC', 'Sakura'],
-      ['mint', '#7DE0B5', 'Mint'],
-      ['amber', '#F3C67A', 'Amber']
-    ].forEach(([key, color, label], idx) => {
-      const s = el('button', idx === 0 ? 'm3e-seed is-active' : 'm3e-seed');
-      s.type = 'button';
-      s.style.background = color;
-      s.title = `Палитра: ${label}`;
-      s.setAttribute('aria-label', `Палитра ${label}`);
-      s.addEventListener('click', () => {
-        seedButtons.forEach(b => b.classList.remove('is-active'));
-        s.classList.add('is-active');
-        if (key === 'lavender') delete docEl.dataset.m3Scheme;
-        else docEl.dataset.m3Scheme = key;
-        showSnack(`Dynamic Color: ${label}`);
+      requestAnimationFrame(() => updateLensSize(parseFloat(getComputedStyle(h1).fontSize)));
+    }
+
+    const subP = rev(tEl('p', 'mw-sub', 'sub'), 60);
+
+    /* M3E Wavy Audio Player with Real Audio & Synced LRC (LXNER — antisocial group) */
+    const tracks = [
+      {
+        title: 'antisocial group',
+        artist: 'LXNER',
+        src: 'assets/m3e-track.mp3',
+        cover: 'assets/m3e-cover.jpg',
+        dur: 119,
+        lrc: [
+          [13.06, 'А-а-а'],
+          [14.07, 'Тихо во тьме (У), только так чувствую себя живым'],
+          [19.36, 'На руки кровь, на мою кожу огонь'],
+          [21.50, 'Филю себя так легко, я (А-а)'],
+          [24.47, 'Быть ненавидимым — для меня долг, у-у'],
+          [28.57, 'Сорри, мой вайб — не клуб (Я), я не могу'],
+          [32.39, 'В толпе, как будто в аду, antisocial group'],
+          [36.16, 'Сорри, мой вайб — не клуб, я-я не могу'],
+          [39.75, 'В толпе, как будто в аду, antisocial group (Я)'],
+          [43.70, 'Где же найти ту самую?'],
+          [45.76, 'Ye-yeah, bae, I\'m down to you'],
+          [47.92, 'Подарю тебе всю жизнь свою'],
+          [49.56, 'Я-я подарю жизнь, клянусь'],
+          [51.21, 'Где же найти ту самую?'],
+          [53.50, 'Ye-yeah, bae, I\'m down to you'],
+          [55.58, 'Подарю тебе всю жизнь свою'],
+          [56.82, 'Я-я подарю жизнь, клянусь (М-м, yeah)'],
+          [61.01, 'Сорри, я тебя не знаю'],
+          [63.64, 'I don\'t wanna fuck with you, \'cause I\'ma feel like dyin\' (Fuck with you, fuck with tou)'],
+          [68.55, 'Покажи, что ты сгораешь (Fuck with you, fuck with you)'],
+          [72.94, 'По-покажи мне (Я)'],
+          [76.59, '(Я, покажи мне) Не получится сейчас — получится потом (А-а)'],
+          [80.03, '(Где же найти ту самую?) Не получится ещё раз — всё равно'],
+          [85.20, 'Сорри, мой вайб — не, сорри, мой вайб — не…'],
+          [88.33, 'Со-сорри, мой вайб — не клуб (Я), я не могу'],
+          [92.66, 'В толпе, как будто в аду, antisocial group'],
+          [95.86, 'Сорри, мой вайб — не клуб, я-я не могу'],
+          [99.46, 'В толпе, как будто в аду, antisocial group (Я)'],
+          [103.64, 'Где же найти ту самую?'],
+          [105.95, 'Ye-yeah, bae, I\'m down to you'],
+          [107.35, 'Подарю тебе всю жизнь свою'],
+          [109.29, 'Я-я подарю жизнь, клянусь'],
+          [111.08, 'Где же найти ту самую?'],
+          [112.80, 'Ye-yeah, bae, I\'m down to you'],
+          [114.77, 'Подарю тебе всю жизнь свою'],
+          [116.57, 'Я-я подарю жизнь, клянусь (М-м, yeah)']
+        ]
+      },
+      {
+        title: 'выдыхаю',
+        artist: 'LXNER',
+        src: 'assets/m3e-track-2.mp3',
+        cover: 'assets/m3e-cover-2.jpg',
+        dur: 110,
+        lrc: [
+          [11.05, 'You won\'t turn back, will you?'],
+          [13.34, 'Эй (Воу), выдыхаю в потолок, давно не видел солнца (Fuck)'],
+          [17.58, 'Но на мне чёрные очки, в лёгких горячий воздух (У, а)'],
+          [21.01, 'Притворюсь, что мне не больно, учуяв твой запах'],
+          [24.47, 'Сегодня ночью я курю, похуй, что будет завтра (Похуй)'],
+          [27.68, 'Сегодня ночью я курю, мне жаль, что ты узнаешь (Ай)'],
+          [31.36, 'После клуба fire, братик, нахуй твою стаю (А)'],
+          [34.46, 'Воу-воу, нахуй твою стаю (Нахуй), нахуй твой стайл (Нахуй)'],
+          [39.04, 'Нахуй тя, I\'m fucking tired (На—)'],
+          [41.06, 'Дыши со мной в одном ритме, ты же так хотела (Воу)'],
+          [44.64, 'У тя всего один шанс получить моё тело (Моё тело)'],
+          [48.09, 'У тя всего один шанс на мои проблемы (Я)'],
+          [51.58, 'Моя хата слева, ты так и остался мемом (Ай)'],
+          [54.62, 'Я загоняюсь снова, сорри, детка, буду поздно'],
+          [58.02, 'Новые картинки, все мои картинки — доллар (Я)'],
+          [61.47, 'Все твои картинки нахуй, я вижу их насквозь (М-м)'],
+          [65.14, 'Да, я open-minded, также верил людям раньше'],
+          [68.73, 'Выдыхаю в потолок, давно не видел солнца (Fuck)'],
+          [71.35, 'Но на мне чёрные очки, в лёгких горячий воздух (У, а)'],
+          [75.05, 'Притворюсь, что мне не больно, учуяв твой запах'],
+          [78.53, 'Сегодня ночью я курю, похуй, что будет завтра (Похуй)'],
+          [82.08, 'Сегодня ночью я курю, мне жаль, что ты узнаешь (Ай)'],
+          [85.67, 'После клуба fire, братик, нахуй твою стаю (А)'],
+          [88.98, 'Воу-воу, нахуй твою стаю (Нахуй), нахуй твой стайл (Нахуй)'],
+          [93.78, 'Нахуй тя, I\'m fucking tired (На—)'],
+          [99.03, 'Встретимся, когда пойдёт дождь'],
+          [104.11, 'alagen']
+        ]
+      },
+      {
+        title: 'Unplugged 2: Love Kills',
+        artist: 'PHARAOH',
+        src: null,
+        cover: 'assets/brand/shizu-icon-512.png',
+        dur: 194,
+        lrc: [
+          [0, 'С наступившим, странник.'],
+          [6, 'Ночной плейлист разработки Shizu · 2026–2027.']
+        ]
+      }
+    ];
+    let trackIdx = 0;
+    let isPlaying = false;
+    let curSec = 0;
+    let pendingSeek = null;
+
+    const audioEl = new Audio();
+    audioEl.preload = 'auto';
+    audioEl.src = tracks[0].src;
+    audioEl.volume = 0.15;
+
+    const player = rev(el('div', 'mw-player'), 60);
+    const pNow = el('div', 'mw-player-now');
+    const pCover = el('img', 'mw-player-cover');
+    pCover.src = tracks[0].cover;
+    pCover.alt = tracks[0].title;
+    pCover.onerror = () => { pCover.src = 'assets/brand/shizu-icon-512.png'; };
+
+    const pMeta = el('div', 'mw-player-meta');
+    const pHead = el('div', 'mw-player-head');
+    const pTitle = el('span', 'mw-player-title', tracks[0].title);
+    const pArtist = el('span', 'mw-player-artist', tracks[0].artist);
+    pHead.append(pTitle, pArtist);
+
+    const pBar = el('div', 'mw-music-bar');
+    pBar.setAttribute('role', 'slider');
+    pBar.setAttribute('aria-label', 'Позиция воспроизведения');
+    const pCanvas = document.createElement('canvas');
+    pCanvas.className = 'mw-wavy-canvas';
+    pBar.append(pCanvas);
+    const pTimes = el('div', 'mw-music-times');
+    const pCurEl = el('span', null, formatSec(curSec));
+    const pTotEl = el('span', null, formatSec(tracks[0].dur));
+    pTimes.append(pCurEl, pTotEl);
+    pMeta.append(pHead, pBar, pTimes);
+
+    /* exteraGram WavySeekBar 1:1 port (springs, wave phase, buffer, handle morph, floating time bubble) */
+    function createExteraSeekBar(hostEl, canvasEl, opts) {
+      const LINE_WIDTH = 4;
+      const AMPLITUDE = 3;
+      const WAVELENGTH = 40;
+      const PHASE_SPEED = 24;
+      const RAMP = 0.1;
+      const JUMP_STIFFNESS = 300;
+      const JUMP_MIN_DELTA = 0.05;
+      const HANDLE_WIDTH = 4;
+      const HANDLE_DRAG_WIDTH = 2;
+      const HANDLE_HEIGHT = 18;
+      const HANDLE_GAP = 4;
+      const EDGE = 2;
+      const PAD_X = 6;
+      const WAVE_STEP = 1.5;
+      const BUBBLE_HEIGHT = 26;
+      const BUBBLE_OFFSET = 30;
+      const FAST_DAMPING = 0.6;
+      const FAST_STIFFNESS = 800;
+
+      const clamp01 = v => Math.max(0, Math.min(1, v));
+      const lerp = (a, b, t) => a + (b - a) * t;
+
+      function createSpring(dampingRatio, stiffness, initial, minChange = 0.01) {
+        let value = initial;
+        let velocity = 0;
+        let target = initial;
+        let active = false;
+        const dampingCoeff = 2 * dampingRatio * Math.sqrt(stiffness);
+        return {
+          get value() { return value; },
+          get active() { return active; },
+          set(v) { value = v; target = v; velocity = 0; active = false; },
+          animateTo(to, from) {
+            if (from !== undefined) value = from;
+            target = to;
+            active = true;
+          },
+          step(dt) {
+            if (!active) return false;
+            const sub = 4;
+            const h = dt / sub;
+            for (let i = 0; i < sub; i++) {
+              const accel = -stiffness * (value - target) - dampingCoeff * velocity;
+              velocity += accel * h;
+              value += velocity * h;
+            }
+            if (Math.abs(value - target) < minChange && Math.abs(velocity) < minChange * 10) {
+              value = target;
+              velocity = 0;
+              active = false;
+            }
+            return true;
+          }
+        };
+      }
+
+      const amplitudeSpring = createSpring(1.0, 260, 0, 0.01);
+      const handleSpring = createSpring(FAST_DAMPING, FAST_STIFFNESS, HANDLE_WIDTH, 0.01);
+      const bubbleSpring = createSpring(FAST_DAMPING, FAST_STIFFNESS, 0, 0.01);
+      const jumpSpring = createSpring(1.0, JUMP_STIFFNESS, 0, 0.001);
+
+      let progress = 0;
+      let bufferedProgress = 0;
+      let playing = false;
+      let dragging = false;
+      let dragProgress = 0;
+      let phase = 0;
+      let lastTs = 0;
+      let rafId = 0;
+
+      const ctx = canvasEl.getContext('2d');
+      const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      function targetAmplitude() {
+        return playing && !dragging && !reducedMotion ? AMPLITUDE : 0;
+      }
+
+      function targetHandleWidth() {
+        return dragging ? HANDLE_DRAG_WIDTH : HANDLE_WIDTH;
+      }
+
+      function scheduleFrame() {
+        if (!rafId) rafId = requestAnimationFrame(render);
+      }
+
+      function needsFrames() {
+        return (
+          (playing && amplitudeSpring.value > 0.05 && !reducedMotion) ||
+          amplitudeSpring.active ||
+          handleSpring.active ||
+          bubbleSpring.active ||
+          jumpSpring.active
+        );
+      }
+
+      function progressAtClientX(clientX) {
+        const rect = hostEl.getBoundingClientRect();
+        const start = rect.left + EDGE;
+        const end = rect.right - EDGE;
+        if (end <= start) return 0;
+        return clamp01((clientX - start) / (end - start));
+      }
+
+      function drawRoundRect(c, x, y, w, h, r) {
+        const rad = Math.min(r, w / 2, h / 2);
+        c.beginPath();
+        c.moveTo(x + rad, y);
+        c.arcTo(x + w, y, x + w, y + h, rad);
+        c.arcTo(x + w, y + h, x, y + h, rad);
+        c.arcTo(x, y + h, x, y, rad);
+        c.arcTo(x, y, x + w, y, rad);
+        c.closePath();
+      }
+
+      function render(now) {
+        rafId = 0;
+        if (!document.body.contains(canvasEl)) return;
+
+        const dt = lastTs ? Math.min(0.05, (now - lastTs) / 1000) : 0.016;
+        lastTs = now;
+
+        amplitudeSpring.step(dt);
+        handleSpring.step(dt);
+        bubbleSpring.step(dt);
+        jumpSpring.step(dt);
+
+        if (playing && !reducedMotion) {
+          phase += dt * 2 * Math.PI * PHASE_SPEED / WAVELENGTH;
+          if (phase > 2 * Math.PI * 1000) phase -= 2 * Math.PI * 1000;
+        }
+
+        if (ctx) {
+          const cssW = canvasEl.clientWidth || (hostEl.clientWidth + PAD_X * 2) || 220;
+          const cssH = canvasEl.clientHeight || 58;
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+          const bw = Math.round(cssW * dpr);
+          const bh = Math.round(cssH * dpr);
+          if (canvasEl.width !== bw || canvasEl.height !== bh) {
+            canvasEl.width = bw;
+            canvasEl.height = bh;
+          }
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          ctx.clearRect(0, 0, cssW, cssH);
+
+          const x0 = PAD_X + EDGE;
+          const x1 = cssW - PAD_X - EDGE;
+          const cy = cssH - 10;
+          const p = dragging ? dragProgress : clamp01(progress + jumpSpring.value);
+          const hx = lerp(x0, x1, p);
+          const half = handleSpring.value / 2 + HANDLE_GAP;
+
+          const waveColor = '#ebebeb';
+          const trackColor = 'rgba(242, 241, 238, 0.16)';
+          const bufferColor = 'rgba(242, 241, 238, 0.30)';
+          const bubbleColor = 'rgba(235, 235, 235, 0.94)';
+          const bubbleTextColor = '#0b0b10';
+
+          ctx.lineWidth = LINE_WIDTH;
+          ctx.lineCap = 'round';
+          ctx.lineJoin = 'round';
+
+          /* Inactive track & buffer */
+          const startIn = Math.min(x1, hx + half);
+          if (startIn < x1) {
+            const bx = Math.min(x1, lerp(x0, x1, Math.max(bufferedProgress, p)));
+            if (x1 - bx >= 0.5) {
+              ctx.strokeStyle = trackColor;
+              ctx.beginPath();
+              ctx.moveTo(startIn, cy);
+              ctx.lineTo(x1, cy);
+              ctx.stroke();
+            }
+            if (bx > startIn) {
+              ctx.strokeStyle = bufferColor;
+              ctx.beginPath();
+              ctx.moveTo(startIn, cy);
+              ctx.lineTo(bx, cy);
+              ctx.stroke();
+            }
+          }
+
+          /* Active sine wave */
+          const endA = hx - half;
+          if (endA > x0) {
+            const ramp = p < RAMP ? p / RAMP : p > 1 - RAMP ? (1 - p) / RAMP : 1;
+            const amp = amplitudeSpring.value * clamp01(ramp);
+            ctx.strokeStyle = waveColor;
+            ctx.beginPath();
+            if (amp < 0.25) {
+              ctx.moveTo(x0, cy);
+              ctx.lineTo(endA, cy);
+            } else {
+              const k = (2 * Math.PI) / WAVELENGTH;
+              ctx.moveTo(x0, cy + amp * Math.sin(x0 * k + phase));
+              for (let x = x0 + WAVE_STEP; x < endA; x += WAVE_STEP) {
+                ctx.lineTo(x, cy + amp * Math.sin(x * k + phase));
+              }
+              ctx.lineTo(endA, cy + amp * Math.sin(endA * k + phase));
+            }
+            ctx.stroke();
+          }
+
+          /* Morphing vertical handle */
+          const hw = handleSpring.value;
+          const hh = HANDLE_HEIGHT;
+          ctx.fillStyle = waveColor;
+          drawRoundRect(ctx, hx - hw / 2, cy - hh / 2, hw, hh, hw / 2);
+          ctx.fill();
+
+          /* Floating time bubble while dragging */
+          const bAlpha = clamp01(bubbleSpring.value);
+          if (bAlpha > 0.01 && opts.getTimeLabel) {
+            const label = opts.getTimeLabel(p);
+            if (label) {
+              ctx.save();
+              ctx.font = '700 13px Onest, system-ui, sans-serif';
+              const textW = ctx.measureText(label).width;
+              const pillW = textW + 20;
+              const pillH = BUBBLE_HEIGHT;
+              const left = Math.max(2, Math.min(cssW - pillW - 2, hx - pillW / 2));
+              const top = cy - BUBBLE_OFFSET - pillH / 2 + 2;
+              const scale = 0.6 + 0.4 * bAlpha;
+
+              ctx.translate(left + pillW / 2, top + pillH);
+              ctx.scale(scale, scale);
+              ctx.translate(-(left + pillW / 2), -(top + pillH));
+
+              ctx.globalAlpha = bAlpha;
+              ctx.fillStyle = bubbleColor;
+              drawRoundRect(ctx, left, top, pillW, pillH, pillH / 2);
+              ctx.fill();
+
+              ctx.fillStyle = bubbleTextColor;
+              ctx.textAlign = 'center';
+              ctx.textBaseline = 'middle';
+              ctx.fillText(label, left + pillW / 2, top + pillH / 2 + 0.5);
+              ctx.restore();
+            }
+          }
+        }
+
+        if (needsFrames()) {
+          scheduleFrame();
+        } else {
+          lastTs = 0;
+        }
+      }
+
+      hostEl.addEventListener('pointerdown', e => {
+        dragging = true;
+        dragProgress = progressAtClientX(e.clientX);
+        jumpSpring.set(0);
+        hostEl.setPointerCapture(e.pointerId);
+        handleSpring.animateTo(targetHandleWidth());
+        amplitudeSpring.animateTo(targetAmplitude());
+        bubbleSpring.animateTo(1);
+        if (opts.onDrag) opts.onDrag(dragProgress);
+        scheduleFrame();
       });
-      seedButtons.push(s);
-      seedsWrap.append(s);
-    });
 
-    const topDl = el('a', 'm3e-btn m3e-btn--filled');
-    topDl.href = PROFILE_CONFIG.downloadUrl;
-    topDl.rel = 'noopener';
-    topDl.append(svgUse('i-download'), document.createTextNode('Скачать'));
-
-    rightBar.append(seedsWrap, topDl);
-    appbar.append(brand, nav, rightBar);
-    shell.append(appbar);
-
-    const heroGrid = el('section', 'm3e-hero-grid');
-    heroGrid.id = 'm3e-top';
-
-    const heroMain = anim(el('div', 'm3e-card m3e-hero-main'), 'm3e-anim', 80);
-    const eyebrow = anim(el('div', 'm3e-eyebrow-pill'), 'm3e-anim', 65);
-    eyebrow.append(el('span', 'm3e-eyebrow-dot'), document.createTextNode('Shizu · Material 3 Expressive'));
-
-    const title = el('h1', 'm3e-display');
-    populateSpringChars(title, 'Shizu', step, 60);
-    step += 220;
-
-    const subtitle = el('p', 'm3e-hero-sub');
-    populateSpringWords(
-      subtitle,
-      'Визуальная новелла про друзей из MavAlliance и Движников DBD, чья обычная встреча в общем чате оборачивается загадкой.',
-      step,
-      36
-    );
-    step += 260;
-
-    const btnGroup = anim(el('div', 'm3e-btn-group'), 'm3e-anim', 85);
-
-    const splitWrap = el('div', 'm3e-split-wrap');
-    const mainDl = el('a', 'm3e-btn m3e-btn--filled m3e-btn--lg m3e-split-main');
-    mainDl.href = PROFILE_CONFIG.downloadUrl;
-    mainDl.rel = 'noopener';
-    mainDl.append(svgUse('i-download'), document.createTextNode('Скачать игру'));
-
-    const splitToggle = el('button', 'm3e-btn m3e-btn--filled m3e-btn--lg m3e-split-toggle');
-    splitToggle.type = 'button';
-    splitToggle.setAttribute('aria-label', 'Варианты загрузки');
-    splitToggle.append(buildChevronSvg());
-
-    const menu = el('div', 'm3e-menu');
-    [
-      [PROFILE_CONFIG.downloadUrl, 'Скачать shizu.zip', 'Windows · 140 МБ', false],
-      [`${PROFILE_CONFIG.repoUrl}/releases`, 'Страница релизов', 'GitHub Releases', true],
-      [PROFILE_CONFIG.repoUrl, 'Исходный код', 'GitHub', true]
-    ].forEach(([href, label, sub, ext]) => {
-      const item = el('a', 'm3e-menu__item');
-      item.href = href;
-      item.rel = 'noopener';
-      if (ext) item.target = '_blank';
-      item.append(el('span', null, label), el('span', 'm3e-menu__sub', sub));
-      menu.append(item);
-    });
-
-    splitToggle.addEventListener('click', e => {
-      e.stopPropagation();
-      splitWrap.classList.toggle('is-open');
-    });
-    document.addEventListener('click', e => {
-      if (!splitWrap.contains(e.target)) splitWrap.classList.remove('is-open');
-    });
-
-    splitWrap.append(mainDl, splitToggle, menu);
-
-    const mainGh = el('a', 'm3e-btn m3e-btn--tonal m3e-btn--lg');
-    mainGh.href = PROFILE_CONFIG.repoUrl;
-    mainGh.target = '_blank';
-    mainGh.rel = 'noopener';
-    mainGh.append(svgUse('i-github'), document.createTextNode('GitHub'));
-    btnGroup.append(splitWrap, mainGh);
-
-    heroMain.append(eyebrow, title, subtitle, btnGroup);
-
-    const heroSide = el('div', 'm3e-hero-side');
-    const flowerStage = anim(el('div', 'm3e-flower-stage'), 'm3e-anim', 70);
-    flowerStage.setAttribute('role', 'button');
-    flowerStage.tabIndex = 0;
-    flowerStage.setAttribute('aria-label', 'Анимация цветка сакуры');
-    const flowerShape = anim(el('div', 'm3e-flower-shape'), 'm3e-anim--shape', 80);
-    const flowerLottie = el('div', 'm3e-flower-lottie');
-    let activeShapeEl = buildExpressiveShapeSvg('cookie', 'm3e-cookie-svg');
-    flowerShape.append(activeShapeEl, flowerLottie);
-
-    const shapePills = el('div', 'm3e-shape-pills');
-    const shapeBtns = [];
-    [['cookie', 'Cookie'], ['clover', 'Clover'], ['burst', 'Burst'], ['circle', 'Circle']].forEach(([sKey, sLabel], idx) => {
-      const sb = el('button', idx === 0 ? 'm3e-shape-pill is-active' : 'm3e-shape-pill', sLabel);
-      sb.type = 'button';
-      sb.addEventListener('click', e => {
-        e.stopPropagation();
-        shapeBtns.forEach(b => b.classList.remove('is-active'));
-        sb.classList.add('is-active');
-        const nextSvg = buildExpressiveShapeSvg(sKey, 'm3e-cookie-svg');
-        activeShapeEl.replaceWith(nextSvg);
-        activeShapeEl = nextSvg;
+      hostEl.addEventListener('pointermove', e => {
+        if (!dragging) return;
+        dragProgress = progressAtClientX(e.clientX);
+        if (opts.onDrag) opts.onDrag(dragProgress);
+        scheduleFrame();
       });
-      shapeBtns.push(sb);
-      shapePills.append(sb);
+
+      function endDrag(commit, clientX) {
+        if (!dragging) return;
+        if (clientX !== undefined) dragProgress = progressAtClientX(clientX);
+        dragging = false;
+        handleSpring.animateTo(targetHandleWidth());
+        amplitudeSpring.animateTo(targetAmplitude());
+        bubbleSpring.animateTo(0);
+        if (commit) {
+          progress = dragProgress;
+          if (opts.onSeek) opts.onSeek(dragProgress);
+        }
+        scheduleFrame();
+      }
+
+      hostEl.addEventListener('pointerup', e => endDrag(true, e.clientX));
+      hostEl.addEventListener('pointercancel', () => endDrag(false));
+
+      if (window.ResizeObserver) {
+        const ro = new ResizeObserver(() => scheduleFrame());
+        ro.observe(hostEl);
+      }
+
+      scheduleFrame();
+
+      return {
+        isDragging: () => dragging,
+        setProgress(p, animated = true) {
+          const next = clamp01(p);
+          if (!animated) jumpSpring.set(0);
+          if (progress !== next) {
+            if (animated && !dragging && Math.abs(progress - next) >= JUMP_MIN_DELTA) {
+              jumpSpring.animateTo(0, progress + jumpSpring.value - next);
+            }
+            progress = next;
+            if (!dragging) scheduleFrame();
+          }
+        },
+        setBufferedProgress(bp) {
+          const next = clamp01(bp);
+          if (bufferedProgress !== next) {
+            bufferedProgress = next;
+            scheduleFrame();
+          }
+        },
+        setPlaying(isOn, animated = true) {
+          if (playing === isOn && (animated || amplitudeSpring.value === targetAmplitude())) return;
+          playing = isOn;
+          const target = targetAmplitude();
+          if (animated) amplitudeSpring.animateTo(target);
+          else amplitudeSpring.set(target);
+          lastTs = 0;
+          scheduleFrame();
+        }
+      };
+    }
+
+    function getActiveDur() {
+      const tr = tracks[trackIdx];
+      return (tr.src && Number.isFinite(audioEl.duration) && audioEl.duration > 0) ? audioEl.duration : tr.dur;
+    }
+
+    const seekBar = createExteraSeekBar(pBar, pCanvas, {
+      getTimeLabel: p => formatSec(p * getActiveDur()),
+      onDrag: p => {
+        curSec = p * getActiveDur();
+        pCurEl.textContent = formatSec(curSec);
+        syncLyricsUi();
+      },
+      onSeek: p => {
+        const dur = getActiveDur();
+        curSec = p * dur;
+        const tr = tracks[trackIdx];
+        if (tr.src) {
+          if (audioEl.readyState >= 1) {
+            audioEl.currentTime = curSec;
+            pendingSeek = null;
+          } else {
+            pendingSeek = curSec;
+          }
+        }
+        syncPlayerUi(false);
+      }
     });
 
-    flowerStage.append(flowerShape, shapePills);
+    const lyricsBtn = el('button', 'mw-player-lyrics-btn');
+    lyricsBtn.type = 'button';
+    lyricsBtn.append(iconSvg('M4 6h16M4 12h12M4 18h8', 15), tEl('span', null, 'lyricsBtn'));
 
-    const scrubberCard = anim(createWavyScrubberCard(), 'm3e-anim', 65);
+    const playBtn = el('button', 'mw-music-play');
+    playBtn.type = 'button';
+    playBtn.setAttribute('aria-label', 'Воспроизведение / Пауза');
+    playBtn.append(buildPlayIconSvg(false));
 
-    const statusGroup = el('div', 'm3e-status-group');
-    const tileDate = anim(el('div', 'm3e-stat-tile m3e-stat-tile--wide'), 'm3e-anim', 60);
-    const dateVal = el('div', 'm3e-stat-tile__v', '—');
-    tileDate.append(el('div', 'm3e-stat-tile__k', 'Сегодня'), dateVal);
+    pNow.append(pCover, pMeta, lyricsBtn, playBtn);
 
-    const tileTime = anim(el('div', 'm3e-stat-tile'), 'm3e-anim', 60);
-    const timeVal = el('div', 'm3e-stat-tile__v', '—');
-    tileTime.append(el('div', 'm3e-stat-tile__k', 'Местное время'), timeVal);
+    const lyricsFold = el('div', 'mw-lyrics-fold');
+    const lyricsInner = el('div', 'mw-lyrics-inner');
+    const lyricsViewport = el('div', 'mw-lyrics');
+    const lyricsTrack = el('div', 'mw-lyrics-track');
+    lyricsViewport.append(lyricsTrack);
+    lyricsInner.append(lyricsViewport);
+    lyricsFold.append(lyricsInner);
 
-    const tileNy = anim(el('div', 'm3e-stat-tile'), 'm3e-anim', 60);
-    const nyVal = el('div', 'm3e-stat-tile__v', 'С Новым годом!');
-    tileNy.append(el('div', 'm3e-stat-tile__k', 'Праздник'), nyVal);
+    let lyricNodes = [];
+    let renderedTrackIdx = -1;
 
-    statusGroup.append(tileDate, tileTime, tileNy);
-    heroSide.append(flowerStage, scrubberCard, statusGroup);
-    heroGrid.append(heroMain, heroSide);
-    shell.append(heroGrid);
+    function buildLyricsLines() {
+      const tr = tracks[trackIdx];
+      renderedTrackIdx = trackIdx;
+      lyricsTrack.classList.remove('ready');
+      lyricsTrack.style.transform = '';
+      lyricsTrack.innerHTML = '';
+      lyricNodes = (tr.lrc || []).map(([t, text]) => {
+        const p = document.createElement('p');
+        p.textContent = text;
+        p.addEventListener('click', () => {
+          curSec = t;
+          if (tr.src) {
+            if (!audioEl.src.endsWith(tr.src)) audioEl.src = tr.src;
+            audioEl.volume = 0.15;
+            if (audioEl.readyState >= 1) {
+              audioEl.currentTime = t;
+              pendingSeek = null;
+            } else {
+              pendingSeek = t;
+            }
+            if (!isPlaying) {
+              isPlaying = true;
+              audioEl.play().catch(() => { isPlaying = false; syncPlayerUi(); });
+            }
+          } else if (!isPlaying) {
+            isPlaying = true;
+          }
+          syncPlayerUi();
+        });
+        lyricsTrack.append(p);
+        return { t, p };
+      });
+    }
 
-    const bentoRow = el('section', 'm3e-bento-row');
-    bentoRow.id = 'm3e-dev';
+    function syncLyricsUi() {
+      if (renderedTrackIdx !== trackIdx) buildLyricsLines();
+      if (!lyricNodes.length) return;
+      let activeIdx = -1;
+      for (let i = 0; i < lyricNodes.length; i++) {
+        if (curSec >= lyricNodes[i].t) activeIdx = i;
+        else break;
+      }
+      lyricNodes.forEach((item, i) => item.p.classList.toggle('on', i === activeIdx));
+      if (lyricsFold.classList.contains('open')) {
+        const focusIdx = activeIdx >= 0 ? activeIdx : 0;
+        const targetEl = lyricNodes[focusIdx].p;
+        if (targetEl.offsetHeight > 0) {
+          const offset = 54 - (targetEl.offsetTop + targetEl.offsetHeight / 2);
+          lyricsTrack.style.transform = `translateY(${offset.toFixed(1)}px)`;
+          if (!lyricsTrack.classList.contains('ready')) {
+            requestAnimationFrame(() => lyricsTrack.classList.add('ready'));
+          }
+        }
+      }
+    }
 
-    const devCard = anim(el('div', 'm3e-card m3e-card--high m3e-dev-card'), 'm3e-anim', 85);
-    const devHead = el('div', 'm3e-dev-head');
-    const devAva = el('a', 'm3e-dev-ava');
-    devAva.href = 'https://github.com/Soldaze';
-    devAva.target = '_blank';
-    devAva.rel = 'noopener';
-    const devImg = el('img');
-    devImg.src = PROFILE_CONFIG.ownerAvatar;
-    devImg.alt = 'Sol daze`';
-    devAva.append(devImg);
+    const moreBtn = el('button', 'mw-player-more');
+    moreBtn.type = 'button';
+    const moreLeft = el('span', 'mw-player-more-left');
+    moreLeft.append(tEl('span', null, 'playlistMore'), el('span', 'mw-pill-count', String(tracks.length)));
+    const moreArrow = el('span', 'mw-player-arrow', '↓');
+    moreBtn.append(moreLeft, moreArrow);
 
-    const devMeta = el('div');
-    devMeta.append(
-      el('h2', 'm3e-dev-name', 'Sol daze`'),
-      el('span', 'm3e-role-chip', 'Разработчик и автор проекта')
-    );
-    devHead.append(devAva, devMeta);
+    const plFold = el('div', 'mw-playlist-fold');
+    const plInner = el('div', 'mw-playlist-inner');
+    const plList = el('div', 'mw-playlist-list');
+    const plButtons = [];
 
-    const devDesc = el('p', 'm3e-dev-text');
-    populateSpringWords(
-      devDesc,
-      'В прошлый Новый год я решил заняться проектом Shizu. Название менялось не раз, и в итоге проект получил название Shizu. Для меня это был огромный труд: от одной задумки до реализации. Ближе к Новому году внутри многое поменялось. Было очень трудно самому писать сценарий и не терять идею. Не уверен, что у меня всё получилось, но надеюсь, вам понравится. Я правда очень старался. Всех с наступающим или уже наступившим Новым годом.',
-      step,
-      18
-    );
+    function syncPlayerUi(animateSeek = true) {
+      const tr = tracks[trackIdx];
+      const dur = getActiveDur();
+      pTitle.textContent = tr.title;
+      pArtist.textContent = tr.artist;
+      pCover.src = tr.cover || 'assets/brand/shizu-icon-512.png';
+      pTotEl.textContent = formatSec(dur);
+      pCurEl.textContent = formatSec(curSec);
+      seekBar.setProgress(dur ? curSec / dur : 0, animateSeek);
+      seekBar.setPlaying(isPlaying, true);
+      player.classList.toggle('playing', isPlaying);
+      playBtn.innerHTML = '';
+      playBtn.append(buildPlayIconSvg(isPlaying));
+      plButtons.forEach((b, i) => b.classList.toggle('is-active', i === trackIdx));
+      syncLyricsUi();
+    }
 
-    const quoteBox = anim(el('blockquote', 'm3e-quote'), 'm3e-anim', 60);
-    const quoteEm = el('em');
-    populateSpringWords(
-      quoteEm,
-      'Сегодня ночью я курю, похуй, что будет завтра\nСегодня ночью я курю, мне жаль, что ты узнаешь',
-      step + 80,
-      48
-    );
-    quoteBox.append(el('span', 'm3e-quote__tag', 'Цитата'), quoteEm);
+    function updateBuffered() {
+      const tr = tracks[trackIdx];
+      if (!tr.src || !Number.isFinite(audioEl.duration) || audioEl.duration <= 0) {
+        seekBar.setBufferedProgress(0);
+        return;
+      }
+      if (audioEl.buffered && audioEl.buffered.length > 0) {
+        const end = audioEl.buffered.end(audioEl.buffered.length - 1);
+        seekBar.setBufferedProgress(end / audioEl.duration);
+      }
+    }
 
-    devCard.append(devHead, devDesc, quoteBox);
+    audioEl.addEventListener('progress', updateBuffered);
+    audioEl.addEventListener('loadedmetadata', () => {
+      if (Number.isFinite(audioEl.duration) && audioEl.duration > 0) {
+        tracks[trackIdx].dur = Math.round(audioEl.duration);
+        if (plButtons[trackIdx]) {
+          const dEl = plButtons[trackIdx].querySelector('.mw-playlist-item__d');
+          if (dEl) dEl.textContent = formatSec(tracks[trackIdx].dur);
+        }
+        if (pendingSeek != null) {
+          audioEl.currentTime = pendingSeek;
+          curSec = pendingSeek;
+          pendingSeek = null;
+        }
+        updateBuffered();
+        syncPlayerUi(false);
+      }
+    });
+    audioEl.addEventListener('timeupdate', () => {
+      if (tracks[trackIdx].src && !seekBar.isDragging()) {
+        curSec = audioEl.currentTime;
+        updateBuffered();
+        syncPlayerUi(true);
+      }
+    });
+    audioEl.addEventListener('ended', () => {
+      if (tracks[trackIdx].src) {
+        audioEl.currentTime = 0;
+        curSec = 0;
+        audioEl.play().catch(() => { isPlaying = false; syncPlayerUi(false); });
+      }
+    });
 
-    const factsCard = anim(el('div', 'm3e-card m3e-facts-card'), 'm3e-anim', 85);
-    factsCard.append(el('h2', 'm3e-section-title', 'О релизе'));
-    const factList = el('div', 'm3e-fact-list');
+    function selectTrack(i, autoPlay) {
+      trackIdx = i;
+      curSec = 0;
+      seekBar.setBufferedProgress(0);
+      const tr = tracks[i];
+      if (tr.src) {
+        if (!audioEl.src.endsWith(tr.src)) audioEl.src = tr.src;
+        audioEl.currentTime = 0;
+        audioEl.volume = 0.15;
+        if (autoPlay) {
+          isPlaying = true;
+          audioEl.play().catch(() => { isPlaying = false; syncPlayerUi(false); });
+        } else {
+          isPlaying = false;
+          audioEl.pause();
+        }
+      } else {
+        audioEl.pause();
+        isPlaying = Boolean(autoPlay);
+      }
+      syncPlayerUi(false);
+    }
+
+    tracks.forEach((tr, i) => {
+      const item = el('button', i === 0 ? 'mw-playlist-item is-active' : 'mw-playlist-item');
+      item.type = 'button';
+      item.append(
+        el('span', 'mw-playlist-item__t', `${tr.artist} — ${tr.title}`),
+        el('span', 'mw-playlist-item__d', formatSec(tr.dur))
+      );
+      item.addEventListener('click', () => selectTrack(i, true));
+      plButtons.push(item);
+      plList.append(item);
+    });
+    plInner.append(plList);
+    plFold.append(plInner);
+
+    playBtn.addEventListener('click', () => {
+      const tr = tracks[trackIdx];
+      isPlaying = !isPlaying;
+      if (tr.src) {
+        if (isPlaying) {
+          audioEl.volume = 0.15;
+          audioEl.play().catch(() => { isPlaying = false; syncPlayerUi(); });
+        } else {
+          audioEl.pause();
+        }
+      }
+      syncPlayerUi();
+    });
+    lyricsBtn.addEventListener('click', () => {
+      const open = lyricsFold.classList.toggle('open');
+      lyricsBtn.classList.toggle('on', open);
+      if (open) {
+        requestAnimationFrame(() => syncLyricsUi());
+        setTimeout(() => syncLyricsUi(), 220);
+      }
+    });
+    moreBtn.addEventListener('click', () => {
+      const open = plFold.classList.toggle('open');
+      moreBtn.classList.toggle('open', open);
+    });
+
+    syncPlayerUi(false);
+    const playerTick = setInterval(() => {
+      if (!document.body.contains(player)) {
+        audioEl.pause();
+        clearInterval(playerTick);
+        return;
+      }
+      if (isPlaying && !seekBar.isDragging() && !tracks[trackIdx].src) {
+        curSec += 0.25;
+        if (curSec >= tracks[trackIdx].dur) {
+          selectTrack((trackIdx + 1) % tracks.length, true);
+        } else {
+          syncPlayerUi(true);
+        }
+      }
+    }, 250);
+
+    player.append(pNow, lyricsFold, moreBtn, plFold);
+
+    /* 3-col Hero Segmented Tags */
+    const heroTags = rev(el('div', 'mw-hero-tags'), 55);
     [
-      ['Сообщества', 'MavAlliance · Движники DBD'],
+      ['M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5', 'Ren\'Py 8.5.3', 'Визуальная новелла\nПортативная сборка'],
+      ['M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75', 'MavAlliance', 'Арки сюжета\nДрузья и лор'],
+      ['M13 2L3 14h9l-1 8 10-12h-9l1-8z', 'Движники DBD', 'Ночные катки\nФонарики и туман']
+    ].forEach(([d, title, sub]) => {
+      const tag = el('div', 'mw-hero-tag');
+      const ico = el('div', 'mw-hero-tag__ico');
+      ico.append(iconSvg(d, 19));
+      tag.append(ico, el('div', 'mw-hero-tag__title', title), el('div', 'mw-hero-tag__sub', sub));
+      heroTags.append(tag);
+    });
+
+    /* Connected Pill CTA Pair */
+    const heroCta = rev(el('div', 'mw-hero-cta'), 55);
+    const ctaDl = el('a', 'mw-cta-btn mw-cta-btn--primary');
+    ctaDl.href = PROFILE_CONFIG.downloadUrl;
+    ctaDl.rel = 'noopener';
+    const ctaDlL = el('span', 'mw-cta-btn__left');
+    ctaDlL.append(svgUse('i-download'), tEl('span', null, 'dlPrimary'));
+    ctaDl.append(ctaDlL, el('span', 'mw-cta-btn__arrow', '↗'));
+
+    const ctaGh = el('a', 'mw-cta-btn mw-cta-btn--ghost');
+    ctaGh.href = PROFILE_CONFIG.repoUrl;
+    ctaGh.target = '_blank';
+    ctaGh.rel = 'noopener';
+    const ctaGhL = el('span', 'mw-cta-btn__left');
+    ctaGhL.append(svgUse('i-github'), tEl('span', null, 'ghBtn'));
+    ctaGh.append(ctaGhL, el('span', 'mw-cta-btn__arrow', '↗'));
+
+    heroCta.append(ctaDl, ctaGh);
+    heroText.append(h1, subP, player, heroTags, heroCta);
+
+    /* Hero Right: Sticky Circular Avatar + Rotating SVG Ring + Sticker */
+    const heroArt = rev(el('div', 'mw-hero-art'), 60);
+    const stage = el('div', 'mw-avatar-stage');
+
+    const ns = 'http://www.w3.org/2000/svg';
+    const ringSvg = document.createElementNS(ns, 'svg');
+    ringSvg.setAttribute('class', 'mw-ring');
+    ringSvg.setAttribute('viewBox', '0 0 220 220');
+    ringSvg.setAttribute('aria-hidden', 'true');
+    const defs = document.createElementNS(ns, 'defs');
+    const ringPath = document.createElementNS(ns, 'path');
+    ringPath.setAttribute('id', 'mw-ring-path');
+    ringPath.setAttribute('d', 'M 110,110 m -94,0 a 94,94 0 1,1 188,0 a 94,94 0 1,1 -188,0');
+    defs.append(ringPath);
+    const ringText = document.createElementNS(ns, 'text');
+    const ringTp = document.createElementNS(ns, 'textPath');
+    ringTp.setAttribute('href', '#mw-ring-path');
+    ringTp.textContent = 'SHIZU · SOL DAZE · 2027 · MATERIAL 3 · SHIZU · :3 · ';
+    ringText.append(ringTp);
+    ringSvg.append(defs, ringText);
+
+    const avaBox = el('div', 'mw-avatar');
+    const avaImg = el('img');
+    avaImg.src = PROFILE_CONFIG.ownerAvatar;
+    avaImg.alt = 'Sol daze`';
+    avaBox.append(avaImg);
+
+    avaBox.addEventListener('pointermove', e => {
+      const r = avaBox.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width - 0.5;
+      const y = (e.clientY - r.top) / r.height - 0.5;
+      avaBox.style.transform = `perspective(700px) rotateX(${(-y * 14).toFixed(2)}deg) rotateY(${(x * 14).toFixed(2)}deg) scale(1.02)`;
+    });
+    avaBox.addEventListener('pointerleave', () => {
+      avaBox.style.transform = '';
+    });
+
+    function spawnBurst(x, y, char = '✿') {
+      const p = el('span', 'mw-paw', char);
+      p.style.left = `${x}px`;
+      p.style.top = `${y}px`;
+      document.body.append(p);
+      setTimeout(() => p.remove(), 860);
+    }
+
+    const stickers = [':3', '✿', '27', 'uwu'];
+    let stickerIdx = 0;
+    const stickerBtn = el('button', 'mw-sticker', stickers[0]);
+    stickerBtn.type = 'button';
+    stickerBtn.setAttribute('aria-label', 'Стикер');
+    stickerBtn.addEventListener('click', e => {
+      stickerIdx = (stickerIdx + 1) % stickers.length;
+      stickerBtn.textContent = stickers[stickerIdx];
+      spawnBurst(e.clientX, e.clientY, '✦');
+    });
+
+    stage.append(ringSvg, avaBox, stickerBtn);
+    heroArt.append(stage);
+    hero.append(heroText, heroArt);
+    shell.append(hero);
+
+    /* ============================================================
+       3. INFINITE MARQUEE (.mw-marquee)
+       ============================================================ */
+    const marquee = el('div', 'mw-marquee');
+    marquee.setAttribute('aria-hidden', 'true');
+    const track = el('div', 'mw-marquee-track');
+    const marqueeWords = ['Shizu', 'Ren\'Py', 'MavAlliance', 'Движники DBD', 'Material 3', 'Visual Novel', 'Sol daze', '2027'];
+    for (let copy = 0; copy < 2; copy++) {
+      marqueeWords.forEach((word, idx) => {
+        track.append(
+          el('span', idx % 3 === 0 ? 'mw-marquee-item is-solid' : 'mw-marquee-item', word),
+          el('span', 'mw-marquee-star', '✦')
+        );
+      });
+    }
+    marquee.append(track);
+    shell.append(marquee);
+
+    /* ============================================================
+       4. 12-COLUMN BENTO GRID (.mw-bento)
+       ============================================================ */
+    const bento = el('div', 'mw-bento');
+
+    /* Row 1A: About Release (span 4) */
+    const aboutCard = rev(el('section', 'mw-card mw-c-about'), 50);
+    const aboutHead = el('div', 'mw-card-head');
+    aboutHead.append(tEl('h2', 'mw-card-label', 'aboutTitle'), el('span', 'mw-card-meta', 'v1.0'));
+    const factsDl = el('dl', 'mw-facts');
+    [
       ['Движок', 'Ren\'Py 8.5.3'],
-      ['Платформа', 'Windows (портативная)'],
+      ['Платформа', 'Windows (portable)'],
+      ['Сообщества', 'MavAlliance · DBD'],
       ['Архив', 'shizu.zip']
     ].forEach(([k, v]) => {
-      const row = el('div', 'm3e-fact-item');
-      row.append(el('span', 'm3e-fact-item__k', k), el('span', 'm3e-fact-item__v', v));
-      factList.append(row);
+      const f = el('div', 'mw-fact');
+      f.append(el('dt', null, k), el('dd', null, v));
+      factsDl.append(f);
     });
-    factsCard.append(factList);
+    aboutCard.append(aboutHead, factsDl);
 
-    const designNote = anim(el('div', 'm3e-design-note'), 'm3e-anim', 70);
-    const designNoteText = el('p', 'm3e-design-note__text');
-    populateSpringWords(
-      designNoteText,
-      'А в этой версии сайта я уже больше вдохновлялся дизайном Material 3 Expressive от Google, который мне, в принципе, очень нравится, как и ретро-дизайн, потому что он очень красивый, удобный и всё такое.',
-      step + 60,
-      26
-    );
-    designNote.append(el('span', 'm3e-quote__tag', 'О дизайне · Material 3 Expressive'), designNoteText);
-    factsCard.append(designNote);
+    /* Row 1B: Cast / Members (span 8) */
+    const teamCard = rev(el('section', 'mw-card mw-c-stack'), 50);
+    const teamHead = el('div', 'mw-card-head');
+    const teamCountMeta = el('span', 'mw-card-meta', '8 чел.');
+    const filterWrap = el('div', 'mw-filter-pills');
+    const teamGrid = el('div', 'mw-skills');
+    let activeFilter = 'all';
+    const filterBtns = [];
 
-    bentoRow.append(devCard, factsCard);
-    shell.append(bentoRow);
-
-    const teamSec = el('section', 'm3e-team-section');
-    teamSec.id = 'm3e-team';
-    const teamHead = anim(el('div', 'm3e-team-head'), 'm3e-anim', 70);
-    teamHead.append(el('h2', 'm3e-section-title', 'Участники игры'));
-
-    const chipsWrap = el('div', 'm3e-chips');
-    const teamGrid = el('div', 'm3e-team-grid');
-
-    let activeGroup = 'all';
-    const chipBtns = [];
-    [['all', 'Все'], ['MavAlliance', 'MavAlliance'], ['Движники DBD', 'Движники DBD']].forEach(([val, label], i) => {
-      const c = el('button', i === 0 ? 'm3e-chip is-active' : 'm3e-chip', label);
-      c.type = 'button';
-      c.addEventListener('click', () => {
-        activeGroup = val;
-        chipBtns.forEach(b => b.classList.remove('is-active'));
-        c.classList.add('is-active');
+    [['all', 'Все', 'filterAll'], ['MavAlliance', 'MavAlliance', null], ['Движники DBD', 'DBD', null]].forEach(([val, lbl, i18nKey], i) => {
+      const b = i18nKey ? tEl('button', i === 0 ? 'mw-filter-pill is-active' : 'mw-filter-pill', i18nKey) : el('button', 'mw-filter-pill', lbl);
+      b.type = 'button';
+      b.addEventListener('click', () => {
+        activeFilter = val;
+        filterBtns.forEach(x => x.classList.remove('is-active'));
+        b.classList.add('is-active');
         [...teamGrid.children].forEach(card => {
           const srv = card.dataset.server || '';
           card.hidden = !(val === 'all' || srv.includes(val) || (val === 'MavAlliance' && srv === 'Evil'));
         });
       });
-      chipBtns.push(c);
-      chipsWrap.append(c);
+      filterBtns.push(b);
+      filterWrap.append(b);
     });
 
-    teamHead.append(chipsWrap);
-    teamSec.append(teamHead, teamGrid);
-    shell.append(teamSec);
+    const teamTitleWrap = el('div', 'mw-card-head');
+    teamTitleWrap.style.gap = '10px';
+    teamTitleWrap.append(tEl('h2', 'mw-card-label', 'teamTitle'), teamCountMeta);
+    teamHead.append(teamTitleWrap, filterWrap);
+    teamCard.append(teamHead, teamGrid);
 
-    const cta = anim(el('section', 'm3e-cta'), 'm3e-anim', 80);
-    cta.id = 'm3e-download';
-    const ctaText = el('div');
-    ctaText.append(
-      el('h2', 'm3e-cta__title', 'Готов окунуться в Shizu?'),
-      el('p', 'm3e-cta__desc', 'Распакуй архив и запускай shizu.exe — установка не требуется.')
+    /* Row 2: GitHub (span 12) */
+    const ghCard = rev(el('section', 'mw-card mw-c-github'), 50);
+    const ghHead = el('div', 'mw-card-head');
+    ghHead.append(tEl('h2', 'mw-card-label', 'ghTitle'), el('span', 'mw-card-meta', '@Soldaze'));
+
+    const ghTop = el('div', 'mw-gh-top');
+    const ghLeft = el('div');
+    const ghTotal = el('div', 'mw-gh-total');
+    const ghTotalNum = el('b', null, '2027');
+    ghTotal.append(ghTotalNum, tEl('span', null, 'ghSub'));
+
+    const ghStats = el('dl', 'mw-gh-stats');
+    [
+      ['v1.0', 'Релиз'],
+      ['8', 'Участников'],
+      ['5', 'Арок сюжета'],
+      ['2026', 'Начало разработки']
+    ].forEach(([val, lbl]) => {
+      const s = el('div', 'mw-gh-stat');
+      s.append(el('dd', null, val), el('dt', null, lbl));
+      ghStats.append(s);
+    });
+    ghLeft.append(ghTotal, ghStats);
+
+    /* Signature 28x7 Contribution Dot Matrix */
+    const ghCalWrap = el('div', 'mw-gh-cal-wrap');
+    const ghCal = el('div', 'mw-gh-cal');
+    const levels = [0, 0, 1, 0, 2, 1, 3, 0, 1, 2, 4, 2, 1, 0, 2, 3, 1, 0, 1, 2, 3, 4, 2, 1, 0, 3, 4, 3];
+    for (let i = 0; i < 28 * 7; i++) {
+      const cell = document.createElement('i');
+      const lv = levels[(i * 7 + (i % 5) * 3) % levels.length];
+      if (lv > 0) cell.dataset.l = String(lv);
+      ghCal.append(cell);
+    }
+    ghCalWrap.append(ghCal);
+    ghTop.append(ghLeft, ghCalWrap);
+
+    const ghRepos = el('div', 'mw-gh-repos');
+    function renderCommitCards(list) {
+      ghRepos.innerHTML = '';
+      list.slice(0, 4).forEach(c => {
+        const a = el('a', 'mw-gh-repo');
+        a.href = c.url || PROFILE_CONFIG.repoUrl;
+        a.target = '_blank';
+        a.rel = 'noopener';
+        const top = el('div', 'mw-gh-repo-top');
+        top.append(
+          el('span', 'mw-gh-repo-name', c.message || 'Update Shizu'),
+          el('span', 'mw-gh-repo-sha', `#${c.sha || 'main'}`)
+        );
+        const foot = el('div', 'mw-gh-repo-foot');
+        foot.append(el('span', null, c.author || PROFILE_CONFIG.ownerName), el('span', null, c.date || '2026'));
+        a.append(top, foot);
+        ghRepos.append(a);
+      });
+    }
+    renderCommitCards(PROFILE_CONFIG.fallbackCommits);
+
+    const ghRelease = el('a', 'mw-gh-release');
+    ghRelease.href = PROFILE_CONFIG.downloadUrl;
+    ghRelease.rel = 'noopener';
+    const relLeft = el('span');
+    relLeft.append(tEl('span', null, 'ghReleaseLbl'), el('strong', null, 'shizu.zip · v1.0'));
+    ghRelease.append(relLeft, tEl('span', null, 'ghReleaseDate'));
+
+    ghCard.append(ghHead, ghTop, ghRepos, ghRelease);
+
+    /* Row 3A: Links (span 4) */
+    const linksCard = rev(el('section', 'mw-card mw-c-links'), 50);
+    linksCard.append(tEl('h2', 'mw-card-label', 'linksTitle'));
+    const linksList = el('div', 'mw-links');
+    [
+      [PROFILE_CONFIG.downloadUrl, 'shizu.zip', 'Скачать игру', 'i-download', null, false],
+      [PROFILE_CONFIG.repoUrl, '@Soldaze/shizu', 'GitHub репозиторий', 'i-github', null, true],
+      [`${PROFILE_CONFIG.repoUrl}/releases`, 'Releases', 'Сборки и обновления', null, 'M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16zM3.27 6.96L12 12.01l8.73-5.05M12 22.08V12', true],
+      [`https://discord.com/users/${PROFILE_CONFIG.ownerDiscordId}`, 'Sol daze`', 'Discord профиль', 'i-discord', null, true]
+    ].forEach(([href, name, sub, icoId, pathD, ext]) => {
+      const a = el('a', 'mw-link');
+      a.href = href;
+      a.rel = 'noopener';
+      if (ext) a.target = '_blank';
+      const left = el('div', 'mw-link-left');
+      const ico = el('div', 'mw-link-ico');
+      ico.append(icoId ? svgUse(icoId) : iconSvg(pathD, 18));
+      const txt = el('div');
+      txt.append(el('div', 'mw-link-name', name), el('div', 'mw-link-sub', sub));
+      left.append(ico, txt);
+      a.append(left, el('span', 'mw-link-arr', '↗'));
+      linksList.append(a);
+    });
+    linksCard.append(linksList);
+
+    /* Row 3B: Developer / Discord-style Card (span 5) */
+    const devCard = rev(el('section', 'mw-card mw-c-dc'), 50);
+    devCard.append(tEl('h2', 'mw-card-label', 'devTitle'));
+
+    const dcUser = el('div', 'mw-dc-user');
+    const dcAva = el('div', 'mw-dc-ava');
+    const dcAvaImg = el('img');
+    dcAvaImg.src = PROFILE_CONFIG.ownerAvatar;
+    dcAvaImg.alt = 'Sol daze`';
+    dcAva.append(dcAvaImg, document.createElement('i'));
+    const dcMeta = el('div');
+    dcMeta.append(el('div', 'mw-dc-name', 'Sol daze`'), tEl('div', 'mw-dc-status', 'devOnline'));
+    dcUser.append(dcAva, dcMeta);
+
+    const dcNow = el('div', 'mw-dc-now');
+    dcNow.append(el('div', 'mw-dc-now-ico', '✿'));
+    const dcNowTxt = el('div');
+    dcNowTxt.append(
+      tEl('div', 'mw-dc-now-k', 'devNowK'),
+      el('div', 'mw-dc-now-v', PROFILE_CONFIG.ownerStatus)
     );
-    const ctaBtns = el('div', 'm3e-btn-group m3e-btn-group--connected');
-    const ctaDl = el('a', 'm3e-btn m3e-btn--filled m3e-btn--lg');
-    ctaDl.href = PROFILE_CONFIG.downloadUrl;
-    ctaDl.rel = 'noopener';
-    ctaDl.append(svgUse('i-download'), document.createTextNode('Скачать shizu.zip'));
+    dcNow.append(dcNowTxt);
 
-    const ctaGh = el('a', 'm3e-btn m3e-btn--tonal m3e-btn--lg');
-    ctaGh.href = PROFILE_CONFIG.repoUrl;
-    ctaGh.target = '_blank';
-    ctaGh.rel = 'noopener';
-    ctaGh.append(svgUse('i-github'), document.createTextNode('Репозиторий'));
-    ctaBtns.append(ctaDl, ctaGh);
+    const dcNotes = el('div', 'mw-dc-notes');
+    const n1 = el('div', 'mw-dc-note');
+    n1.innerHTML = '<strong>О проекте:</strong> В прошлый Новый год я решил заняться Shizu. От одной задумки до реализации — это был огромный труд. Всех с наступившим Новым годом!';
+    const n2 = el('div', 'mw-dc-note');
+    n2.innerHTML = '<strong>О дизайне:</strong> Эта страница вдохновлена человеком, который показал мне Material 3 дизайн — metawka.';
+    dcNotes.append(n1, n2);
 
-    cta.append(ctaText, ctaBtns);
-    shell.append(cta);
+    devCard.append(dcUser, dcNow, dcNotes);
+
+    /* Row 3C: Inverted Accent Card (span 3) */
+    const visitCard = rev(el('section', 'mw-card mw-c-visit'), 50);
+    visitCard.append(tEl('h2', 'mw-card-label', 'visitTitle'));
+
+    const visitMid = el('div');
+    visitMid.append(el('div', 'mw-visit-big', '2027'), tEl('div', 'mw-visit-sub', 'visitSub'));
+
+    let petCount = 127;
+    try {
+      const saved = parseInt(localStorage.getItem('shizu_m3_pets') || '', 10);
+      if (!Number.isNaN(saved) && saved >= 0) petCount = saved;
+    } catch {}
+    let sessionPets = 0;
+
+    const visitTile = el('dl', 'mw-visit-tile');
+    const sessionPetsEl = el('dd', null, '0');
+    visitTile.append(tEl('dt', null, 'visitTileK'), sessionPetsEl);
+
+    const petBtn = el('button', 'mw-pet');
+    petBtn.type = 'button';
+    const petLeft = el('span', 'mw-pet-left');
+    petLeft.append(document.createTextNode('✿'), tEl('span', null, 'petBtn'));
+    const petCountEl = el('span', 'mw-pet-count', String(petCount));
+    petBtn.append(petLeft, petCountEl);
+
+    function doPet(e) {
+      petCount += 1;
+      sessionPets += 1;
+      petCountEl.textContent = String(petCount);
+      sessionPetsEl.textContent = String(sessionPets);
+      try { localStorage.setItem('shizu_m3_pets', String(petCount)); } catch {}
+      if (e && e.clientX) spawnBurst(e.clientX, e.clientY, '✿');
+      showToast(DICT[lang].toastPet);
+    }
+    petBtn.addEventListener('click', doPet);
+    avaBox.addEventListener('click', doPet);
+
+    visitCard.append(visitMid, visitTile, petBtn);
+
+    bento.append(aboutCard, teamCard, ghCard, linksCard, devCard, visitCard);
+    shell.append(bento);
 
     root.append(shell);
 
-    const scrim = el('div', 'm3e-dialog-scrim');
-    scrim.setAttribute('aria-hidden', 'true');
-    const dialog = el('div', 'm3e-dialog');
-    dialog.setAttribute('role', 'dialog');
-    dialog.setAttribute('aria-modal', 'true');
+    /* ============================================================
+       5. FOOTER (.mw-footer)
+       ============================================================ */
+    const footer = el('footer', 'mw-footer');
+    const fRow = el('div', 'mw-footer-row');
+    const fLeft = el('a');
+    fLeft.href = PROFILE_CONFIG.repoUrl;
+    fLeft.target = '_blank';
+    fLeft.rel = 'noopener noreferrer';
+    fLeft.append(
+      document.createTextNode('shizu '),
+      el('span', 'mw-accent', '>>'),
+      document.createTextNode(' Sol daze` :3')
+    );
+    const fCredits = el('div', 'mw-footer-credits');
+    fCredits.append(el('span', null, 'opensource ◡ created at january 2027\'th'));
+    fRow.append(fLeft, fCredits);
+    footer.append(fRow);
+    root.append(footer);
 
-    const dTop = el('div', 'm3e-dialog__top');
-    const dTag = el('span', 'm3e-role-chip', 'Профиль участника');
-    const dClose = el('button', 'm3e-dialog__close');
-    dClose.type = 'button';
-    dClose.setAttribute('aria-label', 'Закрыть');
-    dClose.append(svgUse('i-close'));
-    dTop.append(dTag, dClose);
+    /* ============================================================
+       6. MODALS (METAWKA 1:1 SAKURA FLOWER #70276 + MEMBER PROFILE)
+       ============================================================ */
+    const giftOverlay = el('div', 'mw-modal-overlay');
+    const giftCard = el('div', 'mw-gift-card');
+    const giftHero = el('div', 'mw-gift-hero');
 
-    const dHero = el('div', 'm3e-dialog__hero');
-    const dAva = el('div', 'm3e-dialog__ava');
-    const dMeta = el('div');
-    const dName = el('h3', 'm3e-member-card__name');
-    const dHandle = el('div', 'm3e-member-card__handle');
-    const dSrv = el('span', 'm3e-member-card__server');
-    dMeta.append(dName, dHandle, dSrv);
-    dHero.append(dAva, dMeta);
+    const giftBgSvg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    giftBgSvg.setAttribute('class', 'mw-gift-bg');
+    giftBgSvg.setAttribute('viewBox', '0 0 420 280');
+    giftBgSvg.setAttribute('preserveAspectRatio', 'xMidYMid slice');
+    giftBgSvg.setAttribute('aria-hidden', 'true');
+    giftBgSvg.innerHTML = [
+      '<defs>',
+      '<radialGradient id="shizuGiftGrad" cx="50%" cy="50%" fx="50%" fy="50%" r="69.65%" gradientTransform="translate(0.5,0.5),scale(0.6667,1),rotate(90),translate(-0.5,-0.5)">',
+      '<stop stop-color="#9d74c1" offset="0%"/>',
+      '<stop stop-color="#794da0" offset="100%"/>',
+      '</radialGradient>',
+      '<filter id="shizuPatternTint"><feFlood flood-color="#3e0a6b"/><feComposite in2="SourceGraphic" operator="in"/></filter>',
+      '<image id="shizuGiftPat" x="0" y="0" width="100" height="100" href="assets/sakura-pattern.png"/>',
+      '<g id="shizuFullPat">',
+      '<g opacity="0.21" transform="translate(140.6,13.8)"><use href="#shizuGiftPat" transform="scale(0.3)"/></g>',
+      '<g opacity="0.21" transform="translate(249.5,13.8)"><use href="#shizuGiftPat" transform="scale(0.3)"/></g>',
+      '<g opacity="0.22" transform="translate(291.9,102.8)"><use href="#shizuGiftPat" transform="scale(0.3)"/></g>',
+      '<g opacity="0.22" transform="translate(98.2,102.8)"><use href="#shizuGiftPat" transform="scale(0.3)"/></g>',
+      '<g opacity="0.22" transform="translate(276.3,176.2)"><use href="#shizuGiftPat" transform="scale(0.277)"/></g>',
+      '<g opacity="0.12" transform="translate(196.1,188.6)"><use href="#shizuGiftPat" transform="scale(0.277)"/></g>',
+      '<g opacity="0.22" transform="translate(116.0,176.2)"><use href="#shizuGiftPat" transform="scale(0.277)"/></g>',
+      '<g opacity="0.19" transform="translate(355.1,79.3)"><use href="#shizuGiftPat" transform="scale(0.225)"/></g>',
+      '<g opacity="0.26" transform="translate(292.1,52.1)"><use href="#shizuGiftPat" transform="scale(0.225)"/></g>',
+      '<g opacity="0.15" transform="translate(334.1,17.5)"><use href="#shizuGiftPat" transform="scale(0.225)"/></g>',
+      '<g opacity="0.15" transform="translate(198.8,-5.8)"><use href="#shizuGiftPat" transform="scale(0.225)"/></g>',
+      '<g opacity="0.15" transform="translate(63.4,17.5)"><use href="#shizuGiftPat" transform="scale(0.225)"/></g>',
+      '<g opacity="0.26" transform="translate(105.4,52.1)"><use href="#shizuGiftPat" transform="scale(0.225)"/></g>',
+      '<g opacity="0.17" transform="translate(42.4,79.3)"><use href="#shizuGiftPat" transform="scale(0.225)"/></g>',
+      '<g opacity="0.17" transform="translate(72.8,155.9)"><use href="#shizuGiftPat" transform="scale(0.225)"/></g>',
+      '<g opacity="0.11" transform="translate(49.4,205.6)"><use href="#shizuGiftPat" transform="scale(0.225)"/></g>',
+      '<g opacity="0.11" transform="translate(344.2,205.6)"><use href="#shizuGiftPat" transform="scale(0.225)"/></g>',
+      '<g opacity="0.15" transform="translate(337.2,155.9)"><use href="#shizuGiftPat" transform="scale(0.225)"/></g>',
+      '</g>',
+      '</defs>',
+      '<rect x="0" y="0" width="420" height="280" fill="url(#shizuGiftGrad)"/>',
+      '<use href="#shizuFullPat" filter="url(#shizuPatternTint)"/>'
+    ].join('');
 
-    const dBio = el('div', 'm3e-dialog__bio');
-    const dTags = el('div', 'm3e-dialog__tags');
+    const giftModalLottie = el('div', 'mw-gift-model');
+    const giftClose = el('button', 'mw-modal-close', '×');
+    giftClose.type = 'button';
+    giftHero.append(
+      giftBgSvg,
+      giftModalLottie,
+      tEl('div', 'mw-gift-title', 'giftTitle'),
+      tEl('div', 'mw-gift-num', 'giftNum'),
+      giftClose
+    );
 
-    dialog.append(dTop, dHero, dBio, dTags);
-    scrim.append(dialog);
-    root.append(scrim, snackbar);
-
-    function closeModal() {
-      scrim.classList.remove('is-open');
-      scrim.setAttribute('aria-hidden', 'true');
-    }
-    dClose.addEventListener('click', closeModal);
-    scrim.addEventListener('click', e => {
-      if (e.target === scrim) closeModal();
+    const giftTable = document.createElement('table');
+    giftTable.className = 'mw-gift-table';
+    const tbody = document.createElement('tbody');
+    [
+      ['Модель', 'Lunaris', '1.5%'],
+      ['Фон', 'Grape', '1.5%'],
+      ['Узор', 'Banner', '0.3%'],
+      ['Выпущено', '88 383 / 93 115', null]
+    ].forEach(([k, v, rarity]) => {
+      const tr = document.createElement('tr');
+      const th = document.createElement('th');
+      th.textContent = k;
+      const td = document.createElement('td');
+      td.textContent = v;
+      if (rarity) {
+        const mk = document.createElement('mark');
+        mk.textContent = rarity;
+        td.append(mk);
+      }
+      tr.append(th, td);
+      tbody.append(tr);
     });
-    document.addEventListener('keydown', e => {
-      if (e.key === 'Escape' && scrim.classList.contains('is-open')) closeModal();
-    });
+    giftTable.append(tbody);
+
+    const giftOpen = tEl('a', 'mw-gift-open', 'giftCta');
+    giftOpen.href = 'https://t.me/nft/sakuraflower-70276';
+    giftOpen.target = '_blank';
+    giftOpen.rel = 'noopener';
+    giftCard.append(giftHero, giftTable, giftOpen);
+    giftOverlay.append(giftCard);
+
+    giftBtn.addEventListener('click', () => giftOverlay.classList.add('is-open'));
+    giftClose.addEventListener('click', () => giftOverlay.classList.remove('is-open'));
+    giftOverlay.addEventListener('click', e => { if (e.target === giftOverlay) giftOverlay.classList.remove('is-open'); });
+
+    /* Member Modal */
+    const memOverlay = el('div', 'mw-modal-overlay');
+    const memCard = el('div', 'mw-member-card');
+    const memClose = el('button', 'mw-modal-close', '✕');
+    memClose.type = 'button';
+    const memHead = el('div', 'mw-member-head');
+    const memAva = el('div', 'mw-member-ava');
+    const memMeta = el('div');
+    const memName = el('h3', 'mw-member-name');
+    const memHandle = el('div', 'mw-member-handle');
+    memMeta.append(memName, memHandle);
+    memHead.append(memAva, memMeta);
+    const memBio = el('div', 'mw-member-bio');
+    const memTags = el('div', 'mw-member-tags');
+    memCard.append(memClose, memHead, memBio, memTags);
+    memOverlay.append(memCard);
 
     function openMemberModal(m) {
-      const mName = getMemberDisplayName(m);
-      const mUser = getMemberUsername(m);
-      const mAva = getMemberAvatar(m);
-
-      dAva.innerHTML = '';
-      if (mAva) {
+      const name = getMemberDisplayName(m);
+      const user = getMemberUsername(m);
+      const ava = getMemberAvatar(m);
+      memAva.innerHTML = '';
+      if (ava) {
         const img = el('img');
-        img.src = mAva;
+        img.src = ava;
         img.alt = '';
-        img.onerror = () => { dAva.textContent = initials(mName); };
-        dAva.append(img);
+        img.onerror = () => { memAva.textContent = initials(name); };
+        memAva.append(img);
       } else {
-        dAva.textContent = initials(mName);
+        memAva.textContent = initials(name);
       }
-
-      dName.textContent = mName;
-      dHandle.textContent = mUser || '';
-      dHandle.hidden = !mUser;
-      dSrv.textContent = m.server || 'Shizu';
-      dBio.textContent = m.desc || 'Участник визуальной новеллы Shizu.';
-
-      dTags.innerHTML = '';
+      memName.textContent = name;
+      memHandle.textContent = [user, m.server].filter(Boolean).join(' · ');
+      memBio.textContent = m.desc || 'Участник визуальной новеллы Shizu.';
+      memTags.innerHTML = '';
       if (Array.isArray(m.tags)) {
-        m.tags.forEach(t => dTags.append(el('span', 'm3e-dialog__tag', t)));
+        m.tags.forEach(tg => memTags.append(el('span', null, tg)));
       }
-
-      scrim.classList.add('is-open');
-      scrim.setAttribute('aria-hidden', 'false');
+      memOverlay.classList.add('is-open');
     }
 
-    function renderTeamCards(list) {
-      teamGrid.innerHTML = '';
-      let cardDelay = 80;
-      list.forEach(m => {
-        const mName = getMemberDisplayName(m);
-        const mUser = getMemberUsername(m);
-        const mAva = getMemberAvatar(m);
+    memClose.addEventListener('click', () => memOverlay.classList.remove('is-open'));
+    memOverlay.addEventListener('click', e => { if (e.target === memOverlay) memOverlay.classList.remove('is-open'); });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') {
+        giftOverlay.classList.remove('is-open');
+        memOverlay.classList.remove('is-open');
+      }
+    });
 
-        const card = el('button', 'm3e-member-card m3e-anim');
-        card.type = 'button';
-        card.style.setProperty('--m3e-d', `${cardDelay}ms`);
-        cardDelay += 50;
-        card.dataset.server = m.server || '';
-        card.hidden = !(activeGroup === 'all' || (m.server || '').includes(activeGroup) || (activeGroup === 'MavAlliance' && m.server === 'Evil'));
-
-        const top = el('div', 'm3e-member-card__top');
-        const ava = el('div', 'm3e-member-card__ava');
-        if (mAva) {
-          const img = el('img');
-          img.src = mAva;
-          img.alt = '';
-          img.loading = 'lazy';
-          img.onerror = () => { ava.textContent = initials(mName); };
-          ava.append(img);
-        } else {
-          ava.textContent = initials(mName);
-        }
-        const arrow = el('span', 'm3e-member-card__arrow');
-        arrow.append(svgUse('i-arrow-right'));
-        top.append(ava, arrow);
-
-        const nameEl = el('h3', 'm3e-member-card__name', mName);
-        const handleEl = el('div', 'm3e-member-card__handle', mUser || (m.role || ''));
-        const srvEl = el('span', 'm3e-member-card__server', m.server || 'Shizu');
-
-        card.append(top, nameEl, handleEl, srvEl);
-        card.addEventListener('click', () => openMemberModal(m));
-        teamGrid.append(card);
-      });
-    }
-
+    root.append(giftOverlay, memOverlay, toastEl);
     document.body.append(root);
 
-    function updateClock() {
-      const now = new Date();
-      try {
-        dateVal.textContent = new Intl.DateTimeFormat('ru-RU', { day: 'numeric', month: 'long', year: 'numeric' }).format(now);
-        timeVal.textContent = new Intl.DateTimeFormat('ru-RU', { hour: '2-digit', minute: '2-digit' }).format(now);
-      } catch {
-        dateVal.textContent = now.toLocaleDateString();
-        timeVal.textContent = now.toLocaleTimeString();
+    /* ============================================================
+       8. LIVE CLOCK, LOTTIE SAKURA, MEMBERS & COMMITS FETCH
+       ============================================================ */
+    let lastPingMs = null;
+    function renderPing() {
+      const unit = lang === 'en' ? 'ms' : 'мс';
+      topPing.textContent = lastPingMs != null ? `· ${lastPingMs} ${unit}` : `· — ${unit}`;
+    }
+
+    function measurePing() {
+      if (!document.body.contains(root)) return;
+      const t0 = performance.now();
+      fetch(`${location.pathname}?_ping=${Date.now()}`, { method: 'HEAD', cache: 'no-store' })
+        .then(() => {
+          lastPingMs = Math.max(1, Math.round(performance.now() - t0));
+          renderPing();
+        })
+        .catch(() => {
+          renderPing();
+        });
+    }
+
+    function formatMskOffset(now) {
+      const offsetMin = -now.getTimezoneOffset();
+      const utcHours = offsetMin / 60;
+      if (lang === 'en') {
+        const sign = utcHours >= 0 ? '+' : '';
+        return Number.isInteger(utcHours) ? `UTC${sign}${utcHours}` : `UTC${sign}${utcHours.toFixed(1)}`;
       }
+      const mskDiff = utcHours - 3;
+      if (mskDiff === 0) return 'МСК';
+      const sign = mskDiff > 0 ? '+' : '';
+      return Number.isInteger(mskDiff) ? `МСК${sign}${mskDiff}` : `МСК${sign}${mskDiff.toFixed(1)}`;
+    }
+
+    function updateClock() {
+      if (!document.body.contains(root)) return;
+      const now = new Date();
+      topHH.textContent = String(now.getHours()).padStart(2, '0');
+      topMM.textContent = String(now.getMinutes()).padStart(2, '0');
+      topTz.textContent = formatMskOffset(now);
     }
     updateClock();
-    setInterval(updateClock, 30000);
+    measurePing();
+    const clockTimer = setInterval(() => {
+      if (!document.body.contains(root)) { clearInterval(clockTimer); return; }
+      updateClock();
+    }, 15000);
+    const pingTimer = setInterval(() => {
+      if (!document.body.contains(root)) { clearInterval(pingTimer); return; }
+      measurePing();
+    }, 30000);
 
-    if (window.lottie && window.themeSakura) {
-      fetch('assets/sakura.json')
-        .then(r => r.ok ? r.json() : null)
+    if (window.lottie) {
+      fetch('assets/sakura-m3e.json')
+        .then(r => r.ok ? r.json() : fetch('assets/sakura.json').then(f => f.ok ? f.json() : null))
         .then(data => {
           if (!data) return;
           const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-          const lottieInst = window.lottie.loadAnimation({
-            container: flowerLottie,
-            renderer: 'svg',
-            loop: !reduced,
-            autoplay: !reduced,
-            animationData: window.themeSakura(data),
-            rendererSettings: { preserveAspectRatio: 'xMidYMid meet', progressiveLoad: true }
-          });
-          flowerStage.addEventListener('click', () => {
-            lottieInst.setSpeed(1.5);
-            setTimeout(() => lottieInst.setSpeed(1.0), 650);
+          [giftLottieBox, giftModalLottie].forEach(container => {
+            window.lottie.loadAnimation({
+              container,
+              renderer: 'svg',
+              loop: !reduced,
+              autoplay: !reduced,
+              animationData: JSON.parse(JSON.stringify(data)),
+              rendererSettings: { preserveAspectRatio: 'xMidYMid meet', progressiveLoad: true }
+            });
           });
         })
         .catch(() => {});
     }
 
-    fetchMembers().then(loaded => {
-      if (loaded.length) renderTeamCards(loaded);
+    fetchMembers().then(list => {
+      if (!list.length) return;
+      teamCountMeta.textContent = `${list.length} чел.`;
+      teamGrid.innerHTML = '';
+      list.forEach((m, idx) => {
+        const name = getMemberDisplayName(m);
+        const user = getMemberUsername(m);
+        const avaUrl = getMemberAvatar(m);
+
+        const btn = el('button', 'mw-skill');
+        btn.type = 'button';
+        btn.dataset.server = m.server || '';
+        btn.hidden = !(activeFilter === 'all' || (m.server || '').includes(activeFilter) || (activeFilter === 'MavAlliance' && m.server === 'Evil'));
+
+        const ava = el('div', 'mw-skill-ava');
+        if (avaUrl) {
+          const img = el('img');
+          img.src = avaUrl;
+          img.alt = '';
+          img.loading = 'lazy';
+          img.onerror = () => { ava.textContent = initials(name); };
+          ava.append(img);
+        } else {
+          ava.textContent = initials(name);
+        }
+
+        const body = el('div', 'mw-skill-body');
+        const top = el('div', 'mw-skill-top');
+        top.append(el('span', 'mw-skill-name', name));
+        if (user) top.append(el('span', 'mw-skill-ver', user));
+        body.append(top, el('div', 'mw-skill-desc', m.role || m.desc || 'Участник Shizu'));
+
+        const lvl = el('div', 'mw-skill-lvl');
+        const bars = el('div', 'mw-bars');
+        const activeBars = isOwnerMember(m) ? 3 : (idx % 2 === 0 ? 3 : 2);
+        for (let b = 0; b < 3; b++) {
+          const bar = document.createElement('i');
+          if (b < activeBars) bar.className = 'on';
+          bars.append(bar);
+        }
+        lvl.append(bars, el('span', 'mw-skill-srv', m.server === 'Движники DBD' ? 'DBD' : (m.server || 'Shizu')));
+
+        btn.append(ava, body, lvl);
+        btn.addEventListener('click', () => openMemberModal(m));
+        teamGrid.append(btn);
+      });
+    });
+
+    fetchCommits().then(loaded => {
+      if (loaded.length) {
+        renderCommitCards(loaded);
+      }
     });
 
     if (animate) {
@@ -2282,7 +3757,7 @@
 
     const rHead = el('header', 'ny-retro-404__header');
     const rBrand = el('div', 'ny-retro-404__brand');
-    rBrand.append(buildWordmarkSvg());
+    rBrand.append(buildLostikBrandSvg());
     rHead.append(rBrand, el('span', 'ny-retro-404__errtag', 'ERR_0404 · NOT_FOUND'));
 
     const rStage = el('div', 'ny-retro-404__stage');

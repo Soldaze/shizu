@@ -142,9 +142,11 @@
   let sakuraAnimationInstance = null;
 
   async function loadThemedSakura(){
-    const response = await fetch('assets/sakura.json');
-    if (!response.ok) throw new Error('Sakura unavailable');
-    return window.themeSakura(await response.json());
+    const response = await fetch('assets/sakura-main.json');
+    if (response.ok) return await response.json();
+    const fallback = await fetch('assets/sakura.json');
+    if (!fallback.ok) throw new Error('Sakura unavailable');
+    return window.themeSakura(await fallback.json());
   }
   async function initSakuraLottie(){
     const container = $('#hero-sakura-lottie');
