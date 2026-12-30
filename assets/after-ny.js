@@ -9,7 +9,7 @@
   const PROFILE_CONFIG = {
     ownerDiscordId: '648848722452545557',
     ownerName: 'Sol daze`',
-    ownerAvatar: 'assets/soldaze-github.jpg?v=2',
+    ownerAvatar: 'assets/soldaze-github.jpg?v=3',
     ownerStatus: [
       '«Где же найти ту самую?',
       'Ye-yeah, bae, I\'m down to you',
