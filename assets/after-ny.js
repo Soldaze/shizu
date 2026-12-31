@@ -1,15 +1,15 @@
 (() => {
   'use strict';
 
-  const TRIGGER_LOCAL = new Date(2027, 0, 1, 0, 5, 0);
-  const PHASE_0010_LOCAL = new Date(2027, 0, 1, 0, 10, 0);
+  const TRIGGER_LOCAL = new Date(2027, 0, 1, 0, 20, 0);
+  const PHASE_0010_LOCAL = new Date(2027, 0, 1, 0, 25, 0);
   const BROKEN_FLAG_KEY = 'shizu_ny_0005_active';
   const PHASE_0010_DONE_KEY = 'shizu_ny_0010_done';
 
   const PROFILE_CONFIG = {
     ownerDiscordId: '648848722452545557',
     ownerName: 'Sol daze`',
-    ownerAvatar: 'assets/soldaze-github.jpg?v=3',
+    ownerAvatar: 'assets/soldaze-github.jpg?v=4',
     ownerStatus: [
       '«Где же найти ту самую?',
       'Ye-yeah, bae, I\'m down to you',
